@@ -77,20 +77,28 @@ const siteThemes = {
   plants:   { index: 11, color: '#526c4d', pale: '#e5ecdc', alt: 'plants-alt.jpg', label: '植物与生长' },
 };
 function applySiteTheme(site) {
-  const match = /^([a-z]+)-(1|2)$/.exec(site.id);
-  const theme = match && siteThemes[match[1]];
-  if (!theme) return;
-  const second = match[2] === '2';
+  const match = /^([a-z]+)-(\d+)$/.exec(site.id);
+  const knownTheme = match && siteThemes[match[1]];
+  // 新增站点无需改代码：用站点编号稳定选择配色和版式。
+  const palettes = [
+    ['#5e554c', '#f0e9e0'], ['#455f4b', '#e2eadc'],
+    ['#435566', '#e1e9ed'], ['#73503d', '#f1e4d7'],
+    ['#564c68', '#e9e4f0'], ['#816653', '#f0e8df']
+  ];
+  const hash = Array.from(site.id || '').reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 0);
+  const [color, pale] = palettes[hash % palettes.length];
+  const theme = knownTheme || { color, pale, label: site.category || '生活与发现' };
+  const second = match ? Number(match[2]) % 2 === 0 : hash % 2 === 0;
   document.body.dataset.edition = second ? 'feature' : 'journal';
   document.body.style.setProperty('--site-accent', theme.color);
   document.body.style.setProperty('--site-pale', theme.pale);
   $('#site-edition').textContent = second ? 'THE EDIT / 专题观察' : 'THE JOURNAL / 生活笔记';
   $('#stories-label').textContent = second ? 'PERSPECTIVES / 观点与观察' : 'FIELD NOTES / 内容手记';
   $('#stories-title').textContent = second ? '换个角度，继续发现' : '从这里，展开探索';
-  $('#site-art-number').textContent = String(theme.index * 2 + (second ? 2 : 1)).padStart(2, '0') + ' / 24';
+  $('#site-art-number').textContent = 'THEME / ' + (site.category || '发现');
   $('#site-art-title').textContent = theme.label;
   const image = $('#site-image');
-  const file = second ? theme.alt : site.image;
+  const file = second && theme.alt ? theme.alt : site.image;
   if (typeof file === 'string' && /^[\w.-]+\.(?:jpg|jpeg|png|webp)$/i.test(file)) {
     image.src = 'assets/' + file;
     image.alt = site.name + '主题图片';
@@ -132,6 +140,8 @@ async function loadDirectory() {
   try {
     const data = await request('sites');
     if (!Array.isArray(data.sites)) throw new Error('站点数据格式不正确');
+    const count = $('#site-count');
+    if (count) count.textContent = data.sites.length + ' 个主题站点';
     renderSites(data.sites);
   } catch (error) { showFailure(target, '暂时无法加载站点：' + error.message); }
 }

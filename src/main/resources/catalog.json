@@ -647,6 +647,627 @@
           "category": "绿植"
         }
       ]
+    },
+    {
+      "id": "lock-1",
+      "name": "安心门锁",
+      "category": "开锁",
+      "description": "提供门锁维护与正规上门服务的选择提示。",
+      "image": "home.jpg",
+      "articles": [
+        {
+          "id": "lock-1-1",
+          "title": "门锁打不开时先做什么",
+          "summary": "先确认是否拿错钥匙或门舌卡住，避免大力扭动；需要上门时，事先询问身份核验和收费方式。",
+          "category": "开锁"
+        },
+        {
+          "id": "lock-1-2",
+          "title": "选择开锁服务的注意事项",
+          "summary": "向服务方确认资质、到场时间与费用范围，并准备能证明合法使用房屋的材料。",
+          "category": "开锁"
+        },
+        {
+          "id": "lock-1-3",
+          "title": "换锁芯前了解门锁型号",
+          "summary": "记录门的品牌和锁芯规格，预约前提供照片，确认所用配件和保修约定。",
+          "category": "开锁"
+        }
+      ]
+    },
+    {
+      "id": "housekeeping-1",
+      "name": "家务安排手册",
+      "category": "家政",
+      "description": "从家庭清洁频率到服务沟通，整理日常家务方法。",
+      "image": "home.jpg",
+      "articles": [
+        {
+          "id": "housekeeping-1-1",
+          "title": "第一次预约保洁怎么沟通",
+          "summary": "列出房间数量、重点区域和工具是否自备，提前约定时长以及不包含的项目。",
+          "category": "家政"
+        },
+        {
+          "id": "housekeeping-1-2",
+          "title": "按区域安排家务清单",
+          "summary": "把厨房、卫生间和公共区域分开规划，优先处理最常使用、最容易积尘的位置。",
+          "category": "家政"
+        },
+        {
+          "id": "housekeeping-1-3",
+          "title": "清洁用品怎样分类存放",
+          "summary": "按说明收纳并避开儿童可触及的地方，不要随意混用不同清洁剂。",
+          "category": "家政"
+        }
+      ]
+    },
+    {
+      "id": "caregiver-1",
+      "name": "安心陪护笔记",
+      "category": "保姆",
+      "description": "围绕家庭照护、工作范围和服务交接提供参考。",
+      "image": "home.jpg",
+      "articles": [
+        {
+          "id": "caregiver-1-1",
+          "title": "家庭照护的工作范围如何写",
+          "summary": "列明陪伴、家务和休息时间，约定需要由家属或专业人员承担的事项。",
+          "category": "保姆"
+        },
+        {
+          "id": "caregiver-1-2",
+          "title": "与照护人员交接日常习惯",
+          "summary": "把作息、饮食偏好及紧急联系人整理成清单，避免凭口头记忆传递。",
+          "category": "保姆"
+        },
+        {
+          "id": "caregiver-1-3",
+          "title": "安排试用时关注哪些细节",
+          "summary": "观察沟通方式、守时情况与对约定边界的理解，双方有疑问及时讨论。",
+          "category": "保姆"
+        }
+      ]
+    },
+    {
+      "id": "cooking-1",
+      "name": "一餐有序",
+      "category": "做饭",
+      "description": "从备餐计划、食材收纳和厨房沟通认识家庭餐食服务。",
+      "image": "kitchen.jpg",
+      "articles": [
+        {
+          "id": "cooking-1-1",
+          "title": "一周家庭菜单如何安排",
+          "summary": "结合人数、口味和采购频率制定菜单，为变化预留空间，避免一次买太多易腐食材。",
+          "category": "做饭"
+        },
+        {
+          "id": "cooking-1-2",
+          "title": "预约上门做饭前先聊什么",
+          "summary": "说明用餐人数、饮食禁忌、厨房器具及食材由谁采购，并约定清洁范围。",
+          "category": "做饭"
+        },
+        {
+          "id": "cooking-1-3",
+          "title": "冰箱食材分区小方法",
+          "summary": "将即食食物和生鲜分开保存，留意包装提示与使用日期，定期检查存放情况。",
+          "category": "做饭"
+        }
+      ]
+    },
+    {
+      "id": "tutoring-1",
+      "name": "学习陪伴站",
+      "category": "家教",
+      "description": "交流学习目标、课堂反馈和家校沟通方法。",
+      "image": "books.jpg",
+      "articles": [
+        {
+          "id": "tutoring-1-1",
+          "title": "寻找辅导前先明确目标",
+          "summary": "先整理正在学习的内容和遇到的困难，约定希望改善的方法，而不是只看一次测验分数。",
+          "category": "家教"
+        },
+        {
+          "id": "tutoring-1-2",
+          "title": "试听一节课关注什么",
+          "summary": "留意讲解是否清楚、是否鼓励提问，以及课后能否说清学生已经理解和仍有疑问的内容。",
+          "category": "家教"
+        },
+        {
+          "id": "tutoring-1-3",
+          "title": "如何建立轻量学习反馈",
+          "summary": "每次课记录一个掌握点和一个待复习问题，与家长及学生定期回顾学习计划。",
+          "category": "家教"
+        }
+      ]
+    },
+    {
+      "id": "moving-1",
+      "name": "搬家准备室",
+      "category": "搬家",
+      "description": "整理打包、搬运和搬家当天的安排。",
+      "image": "suitcase.jpg",
+      "articles": [
+        {
+          "id": "moving-1-1",
+          "title": "搬家前先盘点哪些物品",
+          "summary": "按大件、易碎品和随身文件分类，记录家具尺寸，提前确认进出通道。",
+          "category": "搬家"
+        },
+        {
+          "id": "moving-1-2",
+          "title": "打包箱上的标签怎么写",
+          "summary": "在箱子外标注房间和内容类别，易碎物单独提示，贵重物品尽量随身携带。",
+          "category": "搬家"
+        },
+        {
+          "id": "moving-1-3",
+          "title": "询问搬家费用时核对细项",
+          "summary": "说明电梯、楼层、停车距离与拆装需求，确认可能产生额外费用的情况。",
+          "category": "搬家"
+        }
+      ]
+    },
+    {
+      "id": "repair-1",
+      "name": "家电维修观察",
+      "category": "家电维修",
+      "description": "帮助读者记录故障现象并与维修人员清楚沟通。",
+      "image": "home.jpg",
+      "articles": [
+        {
+          "id": "repair-1-1",
+          "title": "家电报修前记录什么",
+          "summary": "拍下型号铭牌和故障提示，记录出现时间与现象，避免自行拆卸带电设备。",
+          "category": "家电维修"
+        },
+        {
+          "id": "repair-1-2",
+          "title": "确认维修报价的三个环节",
+          "summary": "询问检测费、配件来源和人工费，要求对方先说明预计范围，再决定是否维修。",
+          "category": "家电维修"
+        },
+        {
+          "id": "repair-1-3",
+          "title": "维修完成后保留哪些记录",
+          "summary": "保存服务记录、配件说明和保修约定，方便日后核对处理过程。",
+          "category": "家电维修"
+        }
+      ]
+    },
+    {
+      "id": "plumbing-1",
+      "name": "水电日常课",
+      "category": "水电维修",
+      "description": "介绍家庭水电问题的观察和报修准备。",
+      "image": "kitchen.jpg",
+      "articles": [
+        {
+          "id": "plumbing-1-1",
+          "title": "发现漏水先确认哪些地方",
+          "summary": "在安全前提下确认水源并联系物业或专业人员；影响范围较大时及时通知相关住户。",
+          "category": "水电维修"
+        },
+        {
+          "id": "plumbing-1-2",
+          "title": "电路异常时不要贸然拆修",
+          "summary": "遇到焦味、火花或频繁跳闸，应停止使用相关设备并联系专业人员检查。",
+          "category": "水电维修"
+        },
+        {
+          "id": "plumbing-1-3",
+          "title": "报修时如何描述水电问题",
+          "summary": "记录故障位置、出现频率和现场照片，让服务人员提前判断需要的工具。",
+          "category": "水电维修"
+        }
+      ]
+    },
+    {
+      "id": "pets-1",
+      "name": "毛球生活社",
+      "category": "宠物照护",
+      "description": "分享宠物日常照护与寄养准备。",
+      "image": "plants.jpg",
+      "articles": [
+        {
+          "id": "pets-1-1",
+          "title": "宠物寄养前整理日常信息",
+          "summary": "记录饮食、作息、熟悉的用品和紧急联系人，事先确认寄养环境与交接流程。",
+          "category": "宠物照护"
+        },
+        {
+          "id": "pets-1-2",
+          "title": "上门喂养如何安排交接",
+          "summary": "清楚写下喂食量、饮水位置和门禁约定，贵重物品和个人隐私也要提前安排。",
+          "category": "宠物照护"
+        },
+        {
+          "id": "pets-1-3",
+          "title": "挑选宠物用品的考虑因素",
+          "summary": "从体型、使用场景与清洁便利性出发，观察宠物适应情况，避免盲目跟风。",
+          "category": "宠物照护"
+        }
+      ]
+    },
+    {
+      "id": "elder-1",
+      "name": "长者生活手记",
+      "category": "长者陪伴",
+      "description": "关注长者日常活动和家人之间的信息沟通。",
+      "image": "home.jpg",
+      "articles": [
+        {
+          "id": "elder-1-1",
+          "title": "安排长者日常陪伴的方式",
+          "summary": "先询问当事人的意愿和兴趣，再讨论散步、聊天或陪同办理日常事务等安排。",
+          "category": "长者陪伴"
+        },
+        {
+          "id": "elder-1-2",
+          "title": "如何整理家庭紧急联系人",
+          "summary": "与家人共同确认联系人、沟通顺序和常用信息，放在方便查阅且注意隐私的位置。",
+          "category": "长者陪伴"
+        },
+        {
+          "id": "elder-1-3",
+          "title": "让家中常用品更容易取用",
+          "summary": "结合实际活动习惯调整收纳高度，保持走道整洁，避免临时改变熟悉的布局。",
+          "category": "长者陪伴"
+        }
+      ]
+    },
+    {
+      "id": "childcare-1",
+      "name": "亲子成长角",
+      "category": "育儿照护",
+      "description": "关注儿童照护交接、亲子活动与服务边界。",
+      "image": "home.jpg",
+      "articles": [
+        {
+          "id": "childcare-1-1",
+          "title": "儿童照护交接清单",
+          "summary": "写清接送人、联系方式、作息及饮食禁忌，并由监护人与服务人员共同确认。",
+          "category": "育儿照护"
+        },
+        {
+          "id": "childcare-1-2",
+          "title": "安排简单的亲子阅读时间",
+          "summary": "根据孩子兴趣选书，留出提问与讨论时间，重点是一起交流而不是追求阅读数量。",
+          "category": "育儿照护"
+        },
+        {
+          "id": "childcare-1-3",
+          "title": "选择儿童照护时如何沟通",
+          "summary": "了解人员背景核验、日常沟通和紧急处理方式，明确监护人和照护方的责任。",
+          "category": "育儿照护"
+        }
+      ]
+    },
+    {
+      "id": "events-1",
+      "name": "重要日子计划",
+      "category": "活动策划",
+      "description": "从预算、场地和沟通角度规划家庭聚会与庆典。",
+      "image": "hero.jpg",
+      "articles": [
+        {
+          "id": "events-1-1",
+          "title": "小型聚会先确定哪几件事",
+          "summary": "列出参加人数、可用预算、时间和地点，再决定餐食与布置的优先顺序。",
+          "category": "活动策划"
+        },
+        {
+          "id": "events-1-2",
+          "title": "活动当天如何安排时间",
+          "summary": "为来宾到达、主要环节和收尾留出余量，并指定负责联系场地方的人。",
+          "category": "活动策划"
+        },
+        {
+          "id": "events-1-3",
+          "title": "与策划人员核对服务清单",
+          "summary": "确认包含的物料、安装撤场、修改次数及付款节点，把口头约定写下来。",
+          "category": "活动策划"
+        }
+      ]
+    },
+    {
+      "id": "legal-1",
+      "name": "生活法律常识",
+      "category": "法律咨询",
+      "description": "介绍整理问题和准备咨询材料的基本方法。",
+      "image": "books.jpg",
+      "articles": [
+        {
+          "id": "legal-1-1",
+          "title": "咨询前如何整理事件经过",
+          "summary": "按时间顺序列出发生了什么、涉及哪些人以及尚不清楚的问题，避免遗漏重要细节。",
+          "category": "法律咨询"
+        },
+        {
+          "id": "legal-1-2",
+          "title": "保存合同和沟通记录",
+          "summary": "分类保留签署版本及相关往来记录，涉及个人信息时注意安全保存。",
+          "category": "法律咨询"
+        },
+        {
+          "id": "legal-1-3",
+          "title": "第一次咨询可以问什么",
+          "summary": "可询问所需材料、处理步骤和费用安排；具体判断应以合格专业人士的意见为准。",
+          "category": "法律咨询"
+        }
+      ]
+    },
+    {
+      "id": "career-1",
+      "name": "职业方向工作室",
+      "category": "职业咨询",
+      "description": "为职业探索、简历整理和面试准备提供思路。",
+      "image": "computer.jpg",
+      "articles": [
+        {
+          "id": "career-1-1",
+          "title": "整理经历时先从事实开始",
+          "summary": "记录项目背景、自己负责的工作和实际结果，用具体例子说明技能。",
+          "category": "职业咨询"
+        },
+        {
+          "id": "career-1-2",
+          "title": "阅读岗位描述的方法",
+          "summary": "把岗位职责和现有经验逐条对照，标出已具备的能力与需要补充的知识。",
+          "category": "职业咨询"
+        },
+        {
+          "id": "career-1-3",
+          "title": "为面试准备项目讲述",
+          "summary": "练习解释问题、你的做法和遇到的困难，同时准备回答自己参与的具体部分。",
+          "category": "职业咨询"
+        }
+      ]
+    },
+    {
+      "id": "autocare-1",
+      "name": "出行养护笔记",
+      "category": "汽车养护",
+      "description": "围绕用车检查和养护预约整理信息。",
+      "image": "travel.jpg",
+      "articles": [
+        {
+          "id": "autocare-1-1",
+          "title": "预约养护前准备车辆信息",
+          "summary": "记录车辆型号、行驶里程及近期异常现象，参考使用手册了解厂商建议。",
+          "category": "汽车养护"
+        },
+        {
+          "id": "autocare-1-2",
+          "title": "查看养护报价单",
+          "summary": "区分检查、工时和配件费用，确认是否需要额外项目后再作决定。",
+          "category": "汽车养护"
+        },
+        {
+          "id": "autocare-1-3",
+          "title": "长途出发前做哪些准备",
+          "summary": "检查证件和随车用品，参考车辆手册检查状态；异常情况交给专业人员处理。",
+          "category": "汽车养护"
+        }
+      ]
+    },
+    {
+      "id": "laundry-1",
+      "name": "衣物照护指南",
+      "category": "洗衣护理",
+      "description": "介绍衣物标签、洗护交接与日常整理。",
+      "image": "home.jpg",
+      "articles": [
+        {
+          "id": "laundry-1-1",
+          "title": "先读懂衣物上的洗护标签",
+          "summary": "看清建议洗涤方式与温度限制，特殊材质优先按标签和专业洗护建议处理。",
+          "category": "洗衣护理"
+        },
+        {
+          "id": "laundry-1-2",
+          "title": "送洗前检查衣物口袋",
+          "summary": "取出纸张和随身物品，拍照记录现有污渍或破损，并在交接时说明。",
+          "category": "洗衣护理"
+        },
+        {
+          "id": "laundry-1-3",
+          "title": "换季衣物如何收纳",
+          "summary": "在干燥洁净后按材质分类存放，避免过度挤压，定期检查通风情况。",
+          "category": "洗衣护理"
+        }
+      ]
+    },
+    {
+      "id": "organizing-1",
+      "name": "整理生活实验",
+      "category": "收纳整理",
+      "description": "用可持续的习惯规划家庭物品和空间。",
+      "image": "home.jpg",
+      "articles": [
+        {
+          "id": "organizing-1-1",
+          "title": "从一处抽屉开始整理",
+          "summary": "先取出物品并按使用频率分类，再决定常用物放在哪里，不必一次整理全屋。",
+          "category": "收纳整理"
+        },
+        {
+          "id": "organizing-1-2",
+          "title": "收纳前先确认日常动线",
+          "summary": "观察谁在何时使用物品，让常用物容易取放，避免只追求整齐的外观。",
+          "category": "收纳整理"
+        },
+        {
+          "id": "organizing-1-3",
+          "title": "和整理师约定工作范围",
+          "summary": "说明是否需要分类、搬动物品或购买收纳用品，个人文件等隐私物品先自行处理。",
+          "category": "收纳整理"
+        }
+      ]
+    },
+    {
+      "id": "translation-1",
+      "name": "语言交流手记",
+      "category": "翻译服务",
+      "description": "交流翻译需求、资料准备和成果校对。",
+      "image": "books.jpg",
+      "articles": [
+        {
+          "id": "translation-1-1",
+          "title": "提交翻译前说明使用场景",
+          "summary": "告知文本面向的读者、语种和用途，并整理术语、格式与交付时间要求。",
+          "category": "翻译服务"
+        },
+        {
+          "id": "translation-1-2",
+          "title": "如何核对译文中的专有名词",
+          "summary": "列出人名、机构名及数字清单，与原文逐项比对，必要时请专业人士复核。",
+          "category": "翻译服务"
+        },
+        {
+          "id": "translation-1-3",
+          "title": "翻译资料如何保护隐私",
+          "summary": "先移除与任务无关的个人信息，并与服务方确认资料的保存和使用方式。",
+          "category": "翻译服务"
+        }
+      ]
+    },
+    {
+      "id": "gardening-1",
+      "name": "阳台绿意日记",
+      "category": "园艺服务",
+      "description": "关注植物种植环境、维护和园艺服务沟通。",
+      "image": "plants.jpg",
+      "articles": [
+        {
+          "id": "gardening-1-1",
+          "title": "记录阳台一天的采光",
+          "summary": "观察不同时间的直射和遮挡情况，再根据植物习性选择摆放位置。",
+          "category": "园艺服务"
+        },
+        {
+          "id": "gardening-1-2",
+          "title": "请人维护植物前准备信息",
+          "summary": "记录现有植物、浇水频率和遇到的问题，说明希望完成的维护项目。",
+          "category": "园艺服务"
+        },
+        {
+          "id": "gardening-1-3",
+          "title": "挑选花盆时考虑排水",
+          "summary": "结合植物生长需求和空间条件选择容器，并留意多余水分如何排出。",
+          "category": "园艺服务"
+        }
+      ]
+    },
+    {
+      "id": "wellbeing-1",
+      "name": "情绪与生活",
+      "category": "心理咨询",
+      "description": "提供寻找正规心理支持与日常情绪记录的思路。",
+      "image": "books.jpg",
+      "articles": [
+        {
+          "id": "wellbeing-1-1",
+          "title": "为初次咨询准备几个问题",
+          "summary": "可先想好希望讨论的话题，并询问咨询方式、保密边界与收费安排。",
+          "category": "心理咨询"
+        },
+        {
+          "id": "wellbeing-1-2",
+          "title": "用简单记录观察情绪变化",
+          "summary": "在愿意的前提下记下情绪和当时的情境，不必强迫自己立刻得到结论。",
+          "category": "心理咨询"
+        },
+        {
+          "id": "wellbeing-1-3",
+          "title": "寻找适合自己的支持渠道",
+          "summary": "关注服务人员资质与正规机构信息；遇到紧急危险时应及时联系当地急救或紧急服务。",
+          "category": "心理咨询"
+        }
+      ]
+    },
+    {
+      "id": "fitnesscoach-1",
+      "name": "循序运动课堂",
+      "category": "运动指导",
+      "description": "从个人目标出发了解运动计划和指导沟通。",
+      "image": "fitness.jpg",
+      "articles": [
+        {
+          "id": "fitnesscoach-1-1",
+          "title": "制定运动计划先看时间",
+          "summary": "根据每周可用时间和现有活动习惯安排，选择自己愿意持续的运动形式。",
+          "category": "运动指导"
+        },
+        {
+          "id": "fitnesscoach-1-2",
+          "title": "与运动指导者沟通的重点",
+          "summary": "说明经验、目标及身体限制，如有健康疑问，先向合适的医疗专业人员咨询。",
+          "category": "运动指导"
+        },
+        {
+          "id": "fitnesscoach-1-3",
+          "title": "运动记录可以写什么",
+          "summary": "记录活动类型、时长和主观感受，定期回看，再调整适合自己的节奏。",
+          "category": "运动指导"
+        }
+      ]
+    },
+    {
+      "id": "techhelp-1",
+      "name": "数码帮手手记",
+      "category": "电脑维修",
+      "description": "整理设备故障、数据备份和维修交接方法。",
+      "image": "computer.jpg",
+      "articles": [
+        {
+          "id": "techhelp-1-1",
+          "title": "送修电脑前先准备什么",
+          "summary": "记录型号和故障现象，在条件允许时备份重要资料，并清点电源等配件。",
+          "category": "电脑维修"
+        },
+        {
+          "id": "techhelp-1-2",
+          "title": "与维修方确认数据处理",
+          "summary": "询问是否需要重装系统以及资料如何处理，涉及重要数据时先明确备份责任。",
+          "category": "电脑维修"
+        },
+        {
+          "id": "techhelp-1-3",
+          "title": "看懂电脑维修报价",
+          "summary": "区分检测、配件和人工费用，询问替换下来的配件及售后安排。",
+          "category": "电脑维修"
+        }
+      ]
+    },
+    {
+      "id": "housing-1",
+      "name": "租住信息观察",
+      "category": "租房服务",
+      "description": "交流看房、签约和入住交接中需要核对的事项。",
+      "image": "home.jpg",
+      "articles": [
+        {
+          "id": "housing-1-1",
+          "title": "看房前列出自己的必要条件",
+          "summary": "根据预算、通勤和入住时间筛选，提前确认费用构成及房屋实际状况。",
+          "category": "租房服务"
+        },
+        {
+          "id": "housing-1-2",
+          "title": "签约时逐项核对什么",
+          "summary": "核对合同主体、期限、租金及押金约定，疑问在签署前向专业人士或相关机构咨询。",
+          "category": "租房服务"
+        },
+        {
+          "id": "housing-1-3",
+          "title": "入住交接如何记录",
+          "summary": "与对方共同确认家具、电器和水电读数，用双方认可的方式保存交接记录。",
+          "category": "租房服务"
+        }
+      ]
     }
   ],
   "ads": [
@@ -745,6 +1366,190 @@
       "description": "一则与绿植有关的示例广告，点击了解更多。",
       "productName": "室内绿植",
       "image": "plants.jpg"
+    },
+    {
+      "id": "ad-lock",
+      "title": "安心门锁 · 上门开锁演示",
+      "category": "开锁",
+      "description": "门锁打不开时，可先核验服务人员身份与上门费用；本条为虚构示例，不提供实际服务。",
+      "productName": "上门开锁服务",
+      "image": "home.jpg"
+    },
+    {
+      "id": "ad-housekeeping",
+      "title": "清风家务 · 居家保洁演示",
+      "category": "家政",
+      "description": "按房间和清洁项目沟通上门保洁需求；这是虚构广告示例。",
+      "productName": "上门保洁",
+      "image": "home.jpg"
+    },
+    {
+      "id": "ad-caregiver",
+      "title": "温暖陪伴 · 家庭照护演示",
+      "category": "保姆",
+      "description": "了解日常陪伴、餐食协助等服务内容和双方约定；这是虚构广告示例。",
+      "productName": "家庭保姆",
+      "image": "home.jpg"
+    },
+    {
+      "id": "ad-cooking",
+      "title": "家常厨房 · 上门做饭演示",
+      "category": "做饭",
+      "description": "按家庭口味与食材偏好沟通备餐安排；这是虚构广告示例。",
+      "productName": "上门做饭",
+      "image": "kitchen.jpg"
+    },
+    {
+      "id": "ad-tutoring",
+      "title": "循序学习 · 课业辅导演示",
+      "category": "家教",
+      "description": "围绕学习目标安排辅导与反馈；这是虚构示例，不构成成绩承诺。",
+      "productName": "家教辅导",
+      "image": "books.jpg"
+    },
+    {
+      "id": "ad-moving",
+      "title": "轻装搬运 · 搬家预约演示",
+      "category": "搬家",
+      "description": "根据物品数量、楼层和服务范围沟通搬运计划；这是虚构广告示例。",
+      "productName": "搬家服务",
+      "image": "suitcase.jpg"
+    },
+    {
+      "id": "ad-repair",
+      "title": "好帮手 · 家电检修演示",
+      "category": "家电维修",
+      "description": "上门前可先说明品牌、型号和故障现象；这是虚构广告示例。",
+      "productName": "家电维修",
+      "image": "home.jpg"
+    },
+    {
+      "id": "ad-plumbing",
+      "title": "邻里水电 · 上门检修演示",
+      "category": "水电维修",
+      "description": "围绕水管和电路故障提供服务沟通示例；这是虚构广告。",
+      "productName": "水电维修",
+      "image": "kitchen.jpg"
+    },
+    {
+      "id": "ad-pets",
+      "title": "小爪陪伴 · 宠物照护演示",
+      "category": "宠物照护",
+      "description": "以宠物习惯和照护范围为基础沟通寄养安排；这是虚构广告示例。",
+      "productName": "宠物照护",
+      "image": "plants.jpg"
+    },
+    {
+      "id": "ad-elder",
+      "title": "夕阳相伴 · 长者陪伴演示",
+      "category": "长者陪伴",
+      "description": "围绕散步陪同与日常交流协商服务内容；这是虚构示例，不替代医疗护理。",
+      "productName": "长者陪伴",
+      "image": "home.jpg"
+    },
+    {
+      "id": "ad-childcare",
+      "title": "童伴时光 · 儿童照护演示",
+      "category": "育儿照护",
+      "description": "沟通照护时段、交接人员及儿童日常习惯；这是虚构广告示例。",
+      "productName": "儿童照护",
+      "image": "home.jpg"
+    },
+    {
+      "id": "ad-events",
+      "title": "相聚时刻 · 活动策划演示",
+      "category": "活动策划",
+      "description": "记录聚会需求，讨论场地和流程安排；这是虚构广告示例。",
+      "productName": "活动策划",
+      "image": "hero.jpg"
+    },
+    {
+      "id": "ad-legal",
+      "title": "明理咨询 · 法律咨询演示",
+      "category": "法律咨询",
+      "description": "整理事实、时间线及材料后寻求专业意见；这是虚构示例，不构成法律建议。",
+      "productName": "法律咨询",
+      "image": "books.jpg"
+    },
+    {
+      "id": "ad-career",
+      "title": "下一步 · 职业咨询演示",
+      "category": "职业咨询",
+      "description": "结合个人经历梳理目标和求职材料；这是虚构示例，不承诺录用结果。",
+      "productName": "职业咨询",
+      "image": "computer.jpg"
+    },
+    {
+      "id": "ad-autocare",
+      "title": "一路安心 · 汽车养护演示",
+      "category": "汽车养护",
+      "description": "沟通车辆情况、检查项目与费用明细；这是虚构广告示例。",
+      "productName": "汽车养护",
+      "image": "travel.jpg"
+    },
+    {
+      "id": "ad-laundry",
+      "title": "洁净衣橱 · 洗衣护理演示",
+      "category": "洗衣护理",
+      "description": "根据衣物材质和护理标签沟通清洗需求；这是虚构广告示例。",
+      "productName": "洗衣护理",
+      "image": "home.jpg"
+    },
+    {
+      "id": "ad-organizing",
+      "title": "有序空间 · 收纳整理演示",
+      "category": "收纳整理",
+      "description": "先梳理空间和物品，再讨论整理范围；这是虚构广告示例。",
+      "productName": "收纳整理",
+      "image": "home.jpg"
+    },
+    {
+      "id": "ad-translation",
+      "title": "通语言 · 翻译服务演示",
+      "category": "翻译服务",
+      "description": "提前说明语种、用途与交付格式；这是虚构广告示例。",
+      "productName": "翻译服务",
+      "image": "books.jpg"
+    },
+    {
+      "id": "ad-gardening",
+      "title": "小园计划 · 园艺维护演示",
+      "category": "园艺服务",
+      "description": "根据空间采光与植物状态讨论养护安排；这是虚构广告示例。",
+      "productName": "园艺维护",
+      "image": "plants.jpg"
+    },
+    {
+      "id": "ad-wellbeing",
+      "title": "倾听空间 · 心理咨询演示",
+      "category": "心理咨询",
+      "description": "可以先了解咨询方式、专业资质和隐私约定；这是虚构示例，不提供诊疗。",
+      "productName": "心理咨询",
+      "image": "books.jpg"
+    },
+    {
+      "id": "ad-fitnesscoach",
+      "title": "自在运动 · 运动指导演示",
+      "category": "运动指导",
+      "description": "按个人情况讨论动作、节奏和训练安排；这是虚构示例，不作效果承诺。",
+      "productName": "运动指导",
+      "image": "fitness.jpg"
+    },
+    {
+      "id": "ad-techhelp",
+      "title": "电脑帮手 · 设备维修演示",
+      "category": "电脑维修",
+      "description": "先记录设备型号和故障，并讨论检测及隐私保护；这是虚构广告示例。",
+      "productName": "电脑维修",
+      "image": "computer.jpg"
+    },
+    {
+      "id": "ad-housing",
+      "title": "安居指南 · 租房咨询演示",
+      "category": "租房服务",
+      "description": "整理地点、通勤和预算等需求；这是虚构示例，不提供真实房源。",
+      "productName": "租房咨询",
+      "image": "home.jpg"
     }
   ]
 }
