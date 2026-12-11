@@ -1,0 +1,10 @@
+/target/
+/data/
+/.idea/
+/local/classes/
+/local/tomcat/
+/local/__pycache__/
+/local/*.log
+/local/*build*.json
+*.db
+*.sqlite

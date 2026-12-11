@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /ad-v1/api/sites
+Allow: /ad-v1/api/ads/
+Disallow: /ad-v1/api/
+Disallow: /ad-v1/stats.html
+
+Sitemap: https://a.xn--4rr70v.site/ad-v1/sitemap.xml

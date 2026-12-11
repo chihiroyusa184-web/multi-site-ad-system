@@ -1,0 +1,9 @@
+# 待审核片段，不可覆盖现有 Caddyfile。公网入口当前尚未启用。
+# 广告.site 未备案；核实备案和接入要求后再审查、验证及启用。
+a.xn--4rr70v.site {
+    encode zstd gzip
+    redir / /ad-v1/ 302
+    rewrite /robots.txt /ad-v1/robots.txt
+    rewrite /sitemap.xml /ad-v1/sitemap.xml
+    reverse_proxy 127.0.0.1:8090
+}

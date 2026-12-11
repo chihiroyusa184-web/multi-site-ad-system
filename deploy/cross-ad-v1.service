@@ -1,0 +1,22 @@
+[Unit]
+Description=Cross-site advertising classroom demo v1
+After=network.target
+
+[Service]
+Type=simple
+User=crossadv1
+Group=crossadv1
+Environment=CATALINA_HOME=/opt/cross-ad-v1/tomcat
+Environment=CATALINA_BASE=/var/lib/cross-ad-v1/tomcat
+Environment=JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+EnvironmentFile=/etc/cross-ad-v1/app.env
+WorkingDirectory=/var/lib/cross-ad-v1
+ExecStart=/opt/cross-ad-v1/tomcat/bin/catalina.sh run
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
