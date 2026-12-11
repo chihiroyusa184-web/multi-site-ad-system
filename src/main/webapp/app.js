@@ -230,6 +230,19 @@ async function loadAdPage() {
     updateSearchMetadata(ad.title, ad.description, 'ad.html', ad.id);
     $('#ad-title').textContent = ad.title; $('#ad-category').textContent = ad.category || '精选';
     $('#ad-description').textContent = ad.description; $('#ad-product').textContent = ad.productName || ad.title;
+    // 仅在配置了合法 HTTPS 地址时展示外部推广链接；原有站内广告详情和点击统计仍保留。
+    if (typeof ad.landingUrl === 'string' && /^https:\/\//i.test(ad.landingUrl)) {
+      try {
+        const url = new URL(ad.landingUrl);
+        if (url.protocol === 'https:' && url.hostname && !url.username && !url.password) {
+          const link = $('#external-link');
+          link.href = url.href;
+          link.textContent = ad.provider ? '前往' + ad.provider + '查看 ↗' : '前往商家查看 ↗';
+          $('#external-offer').hidden = false;
+          $('#ad-disclosure').textContent = '以下为推广内容；点击链接将离开本站。';
+        }
+      } catch { /* 无效链接不展示 */ }
+    }
     if (typeof ad.image === 'string' && /^[\w.-]+\.(?:jpg|jpeg|png|webp)$/i.test(ad.image)) {
       const image = document.createElement('img'); image.src = 'assets/' + ad.image; image.alt = ad.productName || ad.title; $('.ad-visual').replaceChildren(image);
     }
