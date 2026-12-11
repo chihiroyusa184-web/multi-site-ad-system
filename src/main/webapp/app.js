@@ -61,6 +61,42 @@ function setupConsent() {
   }
 }
 function siteLink(id) { return 'site.html?id=' + encodeURIComponent(id); }
+// 每组主题拥有独立的配色和图片；同主题的两站采用不同排版与图片。
+const siteThemes = {
+  watch:    { index: 0,  color: '#5e554c', pale: '#f0e9e0', alt: 'watch-alt.jpg', label: '时间与细节' },
+  shoes:    { index: 1,  color: '#6a513a', pale: '#efe6d9', alt: 'shoes-alt.jpg', label: '步履与日常' },
+  books:    { index: 2,  color: '#605548', pale: '#eee9dc', alt: 'books-alt.jpg', label: '阅读与想象' },
+  coffee:   { index: 3,  color: '#73503d', pale: '#f1e4d7', alt: 'coffee-alt.jpg', label: '咖啡与风味' },
+  outdoor:  { index: 4,  color: '#455f4b', pale: '#e2eadc', alt: 'outdoor-alt.jpg', label: '自然与远行' },
+  camera:   { index: 5,  color: '#435566', pale: '#e1e9ed', alt: 'camera-alt.jpg', label: '光影与观察' },
+  audio:    { index: 6,  color: '#564c68', pale: '#e9e4f0', alt: 'audio-alt.jpg', label: '声音与聆听' },
+  computer: { index: 7,  color: '#455e65', pale: '#e0e9e9', alt: 'computer-alt.jpg', label: '工具与创造' },
+  travel:   { index: 8,  color: '#486577', pale: '#e0ebef', alt: 'travel-alt.jpg', label: '旅行与发现' },
+  home:     { index: 9,  color: '#816653', pale: '#f0e8df', alt: 'kitchen.jpg', label: '居住与美感' },
+  fitness:  { index: 10, color: '#755a4c', pale: '#f0e5df', alt: 'fitness-alt.jpg', label: '运动与活力' },
+  plants:   { index: 11, color: '#526c4d', pale: '#e5ecdc', alt: 'plants-alt.jpg', label: '植物与生长' },
+};
+function applySiteTheme(site) {
+  const match = /^([a-z]+)-(1|2)$/.exec(site.id);
+  const theme = match && siteThemes[match[1]];
+  if (!theme) return;
+  const second = match[2] === '2';
+  document.body.dataset.edition = second ? 'feature' : 'journal';
+  document.body.style.setProperty('--site-accent', theme.color);
+  document.body.style.setProperty('--site-pale', theme.pale);
+  $('#site-edition').textContent = second ? 'THE EDIT / 专题观察' : 'THE JOURNAL / 生活笔记';
+  $('#stories-label').textContent = second ? 'PERSPECTIVES / 观点与观察' : 'FIELD NOTES / 内容手记';
+  $('#stories-title').textContent = second ? '换个角度，继续发现' : '从这里，展开探索';
+  $('#site-art-number').textContent = String(theme.index * 2 + (second ? 2 : 1)).padStart(2, '0') + ' / 24';
+  $('#site-art-title').textContent = theme.label;
+  const image = $('#site-image');
+  const file = second ? theme.alt : site.image;
+  if (typeof file === 'string' && /^[\w.-]+\.(?:jpg|jpeg|png|webp)$/i.test(file)) {
+    image.src = 'assets/' + file;
+    image.alt = site.name + '主题图片';
+    image.hidden = false;
+  }
+}
 // 规范地址仅为未来公开版准备；localhost 仍用于本机调试。
 function updateSearchMetadata(title, description, page, id) {
   document.title = title + ' | 漫游网络';
@@ -164,6 +200,7 @@ async function loadSite() {
     const data = await request('sites/' + encodeURIComponent(id));
     currentSite = data.site || data;
     if (!currentSite.id) throw new Error('站点不存在');
+    applySiteTheme(currentSite);
     updateSearchMetadata(currentSite.name, currentSite.description, 'site.html', currentSite.id);
     $('#crumb').textContent = currentSite.name;
     $('#site-name').textContent = currentSite.name;
