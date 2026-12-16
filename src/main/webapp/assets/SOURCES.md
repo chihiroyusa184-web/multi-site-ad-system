@@ -24,14 +24,14 @@
 | `gaming.jpg` | [游戏手柄](https://images.unsplash.com/photo-1605901309584-818e25960a8f) |
 | `gaming-alt.jpg` | [游戏设备](https://images.unsplash.com/photo-1600080972464-8e5f35f63d08) |
 | `plants.jpg` | [盆栽](https://images.unsplash.com/photo-1485955900006-10f4d324d411) |
-| `plants-alt.jpg` | [花盆](https://images.unsplash.com/photo-1463320726281-696a485928c7) |
+| `plants-alt.jpg` | [二手书摊](https://images.unsplash.com/photo-1463320726281-696a485928c7) |
 | `kitchen.jpg` | [厨房](https://images.unsplash.com/photo-1556911220-bff31c812dba) |
 | `kitchen-alt.jpg` | [厨房备餐](https://images.unsplash.com/photo-1556910103-1c02745aae4d) |
 | `fitness.jpg` | [健身器材](https://images.unsplash.com/photo-1534438327276-14e5300c3a48) |
 | `fitness-alt.jpg` | [力量训练](https://images.unsplash.com/photo-1517836357463-d25dfeac3438) |
 | `travel.jpg` | [旅行用包](https://images.unsplash.com/photo-1553062407-98eeb64c6a62) |
 | `travel-alt.jpg` | [旅行场景](https://images.unsplash.com/photo-1500835556837-99ac94a94552) |
-| `stationery.jpg` | [笔记本](https://images.unsplash.com/photo-1531346878377-a5be20888e57) |
+| `stationery.jpg` | [纸本笔记本](https://images.unsplash.com/photo-1531346878377-a5be20888e57) |
 | `stationery-alt.jpg` | [纸笔](https://images.unsplash.com/photo-1455390582262-044cdead277a) |
 | `home.jpg` | [家居](https://images.unsplash.com/photo-1505693416388-ac5ce068fe85) |
 | `cycling.jpg` | [自行车](https://images.unsplash.com/photo-1485965120184-e220f721d03e) |
@@ -41,10 +41,64 @@
 | `skincare.jpg` | [护肤](https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8) |
 | `basketball.jpg` | [鞋款](https://images.unsplash.com/photo-1600185365483-26d7a4cc7519) |
 | `speaker.jpg` | [音箱](https://images.unsplash.com/photo-1608043152269-423dbba4e7e1) |
-| `dripper.jpg` | [冲饮器具](https://images.unsplash.com/photo-1544787219-7f47ccb76574) |
+| `dripper.jpg` | [热饮和饼干](https://images.unsplash.com/photo-1544787219-7f47ccb76574) |
 | `mouse.jpg` | [鼠标](https://images.unsplash.com/photo-1527814050087-3793815479db) |
 | `board-game.jpg` | [桌游](https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09) |
-| `suitcase.jpg` | [行李箱](https://images.unsplash.com/photo-1553531384-cc64ac80f931) |
+| `suitcase.jpg` | [户外旅行](https://images.unsplash.com/photo-1553531384-cc64ac80f931) |
 | `piano.jpg` | [键盘乐器](https://images.unsplash.com/photo-1520523839897-bd0b52f945a0) |
 
 `icons.svg` 将 [Lucide Static 0.468.0](https://www.npmjs.com/package/lucide-static/v/0.468.0) 的矢量图标组合在一个文件里。许可全文见 [LUCIDE-LICENSE.txt](LUCIDE-LICENSE.txt)。
+
+## 期末版场景照片
+
+下列照片依照 [Unsplash License](https://unsplash.com/license) 下载后缩放，并编码为渐进式 JPEG。图片展示生活场景，示例广告中的商品和服务均为虚构，照片中的人物和品牌与广告没有合作或代言关系。网页只加载本地文件。
+
+| 本地文件 | 原始照片 |
+| --- | --- |
+| `autocare.jpg` | [车辆发动机检查](https://images.unsplash.com/photo-1487754180451-c456f719a1fc) |
+| `autocare-alt.jpg` | [汽车维修](https://images.unsplash.com/photo-1504222490345-c075b6008014) |
+| `botanical.jpg` | [舒展的新叶](https://images.unsplash.com/photo-1501004318641-b39e6451bec6) |
+| `career.jpg` | [面谈场景](https://images.unsplash.com/photo-1517245386807-bb43f82c33c4) |
+| `career-alt.jpg` | [团队讨论](https://images.unsplash.com/photo-1521737711867-e3b97375f902) |
+| `caregiver.jpg` | [家庭备餐](https://images.unsplash.com/photo-1556911220-e15b29be8c8f) |
+| `caregiver-alt.jpg` | [日常起居空间](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0) |
+| `childcare.jpg` | [儿童积木活动](https://images.unsplash.com/photo-1537655780520-1e392ead81f2) |
+| `childcare-alt.jpg` | [玩具与相机](https://images.unsplash.com/photo-1516627145497-ae6968895b74) |
+| `cooking.jpg` | [蔬果与早餐食材](https://images.unsplash.com/photo-1606787366850-de6330128bfc) |
+| `elder.jpg` | [陪伴与握手](https://images.unsplash.com/photo-1600880292089-90a7e086ee0c) |
+| `elder-alt.jpg` | [林荫下的阳光](https://images.unsplash.com/photo-1518495973542-4542c06a5843) |
+| `events.jpg` | [长桌布置](https://images.unsplash.com/photo-1519225421980-715cb0215aed) |
+| `events-alt.jpg` | [会议室](https://images.unsplash.com/photo-1511578314322-379afb476865) |
+| `fitnesscoach.jpg` | [小组运动](https://images.unsplash.com/photo-1518611012118-696072aa579a) |
+| `fitnesscoach-alt.jpg` | [户外伸展](https://images.unsplash.com/photo-1544367567-0f2fcb009e0b) |
+| `gardening.jpg` | [盆土和园艺铲](https://images.unsplash.com/photo-1416879595882-3373a0480b5b) |
+| `gardening-alt.jpg` | [育苗盘](https://images.unsplash.com/photo-1466692476868-aef1dfb1e735) |
+| `home-lamp.jpg` | [阅读灯](https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85) |
+| `housekeeping.jpg` | [擦洗窗面](https://images.unsplash.com/photo-1581578731548-c64695cc6952) |
+| `housekeeping-alt.jpg` | [清洁喷壶和手套](https://images.unsplash.com/photo-1563453392212-326f5e854473) |
+| `housing.jpg` | [公寓内景](https://images.unsplash.com/photo-1522708323590-d24dbb6b0267) |
+| `housing-alt.jpg` | [住宅外景](https://images.unsplash.com/photo-1570129477492-45c003edd2be) |
+| `laundry.jpg` | [衣物篮](https://images.unsplash.com/photo-1582735689369-4fe89db7114c) |
+| `laundry-alt.jpg` | [挂起的衬衣](https://images.unsplash.com/photo-1489987707025-afc232f7ea0f) |
+| `legal.jpg` | [正义女神像](https://images.unsplash.com/photo-1589829545856-d10d557cf95f) |
+| `legal-alt.jpg` | [签字与文件](https://images.unsplash.com/photo-1450101499163-c8848c66ca85) |
+| `lock.jpg` | [屋门钥匙](https://images.unsplash.com/photo-1560518883-ce09059eeffa) |
+| `lock-alt.jpg` | [电子门锁](https://images.unsplash.com/photo-1558002038-1055907df827) |
+| `moving.jpg` | [搬运车辆](https://images.unsplash.com/photo-1600518464441-9154a4dea21b) |
+| `moving-alt.jpg` | [货架和周转箱](https://images.unsplash.com/photo-1553413077-190dd305871c) |
+| `organizing.jpg` | [按颜色排列的衣架](https://images.unsplash.com/photo-1512436991641-6745cdb1723f) |
+| `organizing-alt.jpg` | [开放式客厅](https://images.unsplash.com/photo-1600607687939-ce8a6c25118c) |
+| `pets.jpg` | [橘猫](https://images.unsplash.com/photo-1573865526739-10659fec78a5) |
+| `pets-alt.jpg` | [户外小狗](https://images.unsplash.com/photo-1543466835-00a7907e9de1) |
+| `plumbing.jpg` | [带花洒的龙头](https://images.unsplash.com/photo-1585704032915-c3400ca199e7) |
+| `plumbing-alt.jpg` | [工具与维修](https://images.unsplash.com/photo-1558618666-fcd25c85cd64) |
+| `repair.jpg` | [厨房电器](https://images.unsplash.com/photo-1556912173-3bb406ef7e77) |
+| `repair-alt.jpg` | [设备检测](https://images.unsplash.com/photo-1581091226825-a6a2a5aee158) |
+| `techhelp.jpg` | [主板与元器件](https://images.unsplash.com/photo-1518770660439-4636190af475) |
+| `techhelp-alt.jpg` | [电脑屏幕与沟通](https://images.unsplash.com/photo-1516321318423-f06f85e504b3) |
+| `translation.jpg` | [键盘与文字工作](https://images.unsplash.com/photo-1516387938699-a93567ec168e) |
+| `translation-alt.jpg` | [会议记录](https://images.unsplash.com/photo-1517048676732-d65bc937f952) |
+| `tutoring.jpg` | [几个人在书架旁讨论](https://images.unsplash.com/photo-1523240795612-9a054b0db644) |
+| `tutoring-alt.jpg` | [彩笔和手工课](https://images.unsplash.com/photo-1596464716127-f2a82984de30) |
+| `wellbeing.jpg` | [雨中的花朵](https://images.unsplash.com/photo-1528715471579-d1bcf0ba5e83) |
+| `wellbeing-alt.jpg` | [暖色座椅](https://images.unsplash.com/photo-1586023492125-27b2c045efd7) |

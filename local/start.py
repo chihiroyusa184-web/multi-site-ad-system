@@ -31,15 +31,15 @@ def listening():
 
 def server_responds():
     try:
-        with urllib.request.urlopen(URL, timeout=2) as response:
-            return response.status == 200 
+        with urllib.request.urlopen(URL + 'api/console', timeout=3) as response:
+            return response.status == 200 and json.load(response).get('demo') is True
     except (OSError, UnicodeError):
         return False
 
 
 def source_fingerprint():
     digest = hashlib.sha256()
-    files = [PROJECT / 'pom.xml', LOCAL / 'LocalTomcat.java']
+    files = [PROJECT / 'pom.xml', LOCAL / 'LocalTomcat.java', LOCAL / 'start.py']
     files.extend(path for path in (PROJECT / 'src').rglob('*') if path.is_file())
     for path in sorted(files, key=lambda item: str(item.relative_to(PROJECT))):
         digest.update(str(path.relative_to(PROJECT)).replace('\\', '/').encode('utf-8'))
@@ -89,7 +89,8 @@ def main():
             stamp = {}
         if stamp.get('pid') == old_pid and stamp.get('source') == fingerprint and server_responds():
             print('网站已是最新版本：' + URL, flush=True)
-            webbrowser.open(URL)
+            if not os.environ.get('ADV1_HEADLESS'):
+                webbrowser.open(URL)
             return
     environment = os.environ.copy()
     environment['JAVA_HOME'] = str(JDK)
@@ -132,7 +133,8 @@ def main():
         if server_responds():
             STAMP.write_text(json.dumps({'pid': process.pid, 'source': fingerprint}), encoding='utf-8')
             print('网站已启动：' + URL, flush=True)
-            webbrowser.open(URL)
+            if not os.environ.get('ADV1_HEADLESS'):
+                webbrowser.open(URL)
             return
         time.sleep(0.3)
     process.terminate()

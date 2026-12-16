@@ -11,10 +11,14 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import school.ad.data.AdDao;
 import school.ad.data.Catalog;
+import school.ad.model.Ad;
+import school.ad.model.Campaign;
 import school.ad.model.RecommendationService;
 
 /** Controller 层：接收 HTTP 请求，调用 Model 与 Data，然后返回 JSON。 */
@@ -39,22 +43,48 @@ public final class ApiServlet extends HttpServlet {
                 if (site == null) error(res,404,"站点不存在"); else json(res,200,site);
                 return;
             }
+            if (path.equals("/ads")) {
+                List<Ad> ads = new ArrayList<>(catalog.ads());
+                ads.addAll(dao.campaigns().approvedAds(false));
+                json(res,200,Map.of("ads",ads)); return;
+            }
             if (path.startsWith("/ads/")) {
-                var ad=catalog.ad(path.substring(5));
+                var ad=publicAd(path.substring(5));
                 if (ad == null) error(res,404,"广告不存在"); else json(res,200,ad);
                 return;
             }
             if (path.equals("/consent")) { json(res,200,Map.of("enabled",dao.enabled(visitor(req)))); return; }
             if (path.equals("/profile")) {
-                String id=visitor(req); boolean enabled=dao.enabled(id);
-                json(res,200,Map.of("enabled",enabled,"history",enabled ? dao.recent(id) : java.util.List.of())); return;
+                json(res,200,recommendations.profile(visitor(req))); return;
             }
             if (path.equals("/recommend")) {
-                var site=catalog.site(req.getParameter("siteId"));
-                if (site == null) { error(res,400,"请选择有效的模拟站点"); return; }
-                json(res,200,recommendations.recommend(visitor(req),site)); return;
+                String siteId = req.getParameter("siteId");
+                var site=catalog.site(siteId);
+                if (site == null && !"home".equals(siteId)) { error(res,400,"请选择有效的站点"); return; }
+                var result = recommendations.recommend(visitor(req),site,req.getParameter("exclude"));
+                if (result.ad() == null) {
+                    var empty = new JsonObject();
+                    empty.add("ad",com.google.gson.JsonNull.INSTANCE);
+                    empty.addProperty("personalized",false);
+                    empty.addProperty("reason",result.reason());
+                    json(res,200,empty);
+                } else json(res,200,result);
+                return;
             }
-            if (path.equals("/stats")) { json(res,200,Map.of("stats",dao.stats())); return; }
+            if (path.equals("/stats")) { json(res,200,Map.of("stats",dao.stats(),"daily",dao.daily())); return; }
+            if (path.startsWith("/charges/")) {
+                if (ConsoleSession.GUEST.equals(ConsoleSession.role(req))) {
+                    error(res,403,"请先登录工作台"); return;
+                }
+                json(res,200,Map.of("charges",dao.campaigns().charges(path.substring(9)))); return;
+            }
+            if (path.equals("/console")) {
+                String role = ConsoleSession.role(req);
+                json(res,200,Map.of("role",role,"demo",ConsoleSession.demo(req),
+                        "readOnly",ConsoleSession.readOnly(req),"campaigns",
+                        ConsoleSession.GUEST.equals(role) ? List.of() : dao.campaigns().all()));
+                return;
+            }
             error(res,404,"接口不存在");
         } catch (SQLException e) { fail(res,e); }
     }
@@ -64,6 +94,40 @@ public final class ApiServlet extends HttpServlet {
         JsonObject body = parse(req,res);
         if (body == null) return;
         try {
+            if (path.equals("/session")) {
+                String role = field(body,"role");
+                if (ConsoleSession.readOnly(req)) { error(res,403,"当前后台为只读模式"); return; }
+                if (!ConsoleSession.login(req,role,field(body,"password"))) {
+                    error(res,401,"角色或口令不正确"); return;
+                }
+                json(res,200,Map.of("ok",true,"role",role)); return;
+            }
+            if (path.equals("/campaigns")) {
+                if (!ConsoleSession.ADVERTISER.equals(ConsoleSession.role(req))) {
+                    error(res,403,"请先以广告商身份登录"); return;
+                }
+                try {
+                    Campaign draft = Campaign.draft(catalog,field(body,"title"),field(body,"description"),
+                            field(body,"productName"),field(body,"category"),field(body,"image"),field(body,"budget"));
+                    dao.campaigns().submit(draft);
+                    json(res,201,Map.of("campaign",draft));
+                } catch (IllegalArgumentException invalid) { error(res,400,invalid.getMessage()); }
+                return;
+            }
+            if (path.startsWith("/campaigns/")) {
+                if (!ConsoleSession.ADMIN.equals(ConsoleSession.role(req))) {
+                    error(res,403,"请先以管理员身份登录"); return;
+                }
+                String id = path.substring("/campaigns/".length());
+                var transition = Campaign.transition(field(body,"action"));
+                if (transition == null) { error(res,400,"请选择有效的审核或投放操作"); return; }
+                boolean changed = dao.campaigns().change(id,transition);
+                Campaign campaign = dao.campaigns().find(id);
+                if (campaign == null) error(res,404,"广告计划不存在");
+                else if (!changed) error(res,409,"该计划当前状态不允许此操作，请刷新后重试");
+                else json(res,200,Map.of("campaign",campaign));
+                return;
+            }
             if (path.equals("/consent")) {
                 String action=field(body,"action");
                 String id=visitor(req);
@@ -82,13 +146,38 @@ public final class ApiServlet extends HttpServlet {
                 if (!dao.record(visitor(req),site,articleId,article.category())) { error(res,403,"请先开启个性化推荐"); return; }
                 json(res,200,Map.of("ok",true)); return;
             }
+            if (path.equals("/feedback")) {
+                String action=field(body,"action");
+                String ad=field(body,"adId");
+                if ("reset".equals(action)) ad=null;
+                else if (!"hide".equals(action) || publicAd(ad) == null) { error(res,400,"请选择有效的广告与反馈操作"); return; }
+                if (!dao.feedback(visitor(req),ad)) { error(res,403,"请先开启个性化推荐"); return; }
+                json(res,200,Map.of("ok",true)); return;
+            }
             if (path.equals("/impressions") || path.equals("/clicks")) {
                 String site=field(body,"siteId"), ad=field(body,"adId");
-                if (catalog.site(site)==null || catalog.ad(ad)==null) { error(res,400,"站点或广告无效"); return; }
-                dao.count(site,ad,path.equals("/clicks")); json(res,200,Map.of("ok",true)); return;
+                if ((!"home".equals(site) && catalog.site(site)==null) || publicAd(ad)==null) {
+                    error(res,400,"站点或广告无效"); return;
+                }
+                String eventId = body.has("eventId") ? field(body,"eventId") : null;
+                if (eventId != null && !eventId.matches("[a-zA-Z0-9_-]{1,128}")) { error(res,400,"展示编号格式无效"); return; }
+                if (eventId == null && ad.startsWith(Campaign.PREFIX)) { error(res,400,"投放计划需要展示编号"); return; }
+                if (!dao.count(site,ad,path.equals("/clicks"),eventId)) {
+                    error(res,409,"该广告已停止投放"); return;
+                }
+                json(res,200,Map.of("ok",true)); return;
             }
             error(res,404,"接口不存在");
         } catch (SQLException e) { fail(res,e); }
+    }
+    @Override protected void doDelete(HttpServletRequest req, HttpServletResponse res) throws IOException {
+        if (!sameOrigin(req)) { error(res,403,"请求来源不匹配"); return; }
+        if (!"/session".equals(req.getPathInfo())) { error(res,404,"接口不存在"); return; }
+        ConsoleSession.logout(req);
+        json(res,200,Map.of("ok",true,"role",ConsoleSession.GUEST));
+    }
+    private Ad publicAd(String id) throws SQLException {
+        return id.startsWith(Campaign.PREFIX) ? dao.campaigns().approvedAd(id) : catalog.ad(id);
     }
     private String visitor(HttpServletRequest req) {
         Cookie[] cookies=req.getCookies();
@@ -121,6 +210,7 @@ public final class ApiServlet extends HttpServlet {
     private void fail(HttpServletResponse res, Exception e) throws IOException { getServletContext().log("广告数据库操作失败",e); error(res,500,"服务暂时不可用"); }
     private void error(HttpServletResponse res,int code,String message) throws IOException { json(res,code,Map.of("error",message)); }
     private void json(HttpServletResponse res,int code,Object value) throws IOException {
-        res.setStatus(code); res.setCharacterEncoding("UTF-8"); res.setContentType("application/json"); res.setHeader("Cache-Control","no-store"); res.getWriter().write(gson.toJson(value));
+        res.setStatus(code); res.setCharacterEncoding("UTF-8"); res.setContentType("application/json"); res.setHeader("Cache-Control","no-store");
+        res.getWriter().write(value instanceof JsonObject object ? object.toString() : gson.toJson(value));
     }
 }

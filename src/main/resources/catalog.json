@@ -32,7 +32,7 @@
       "name": "城市腕表观察",
       "category": "手表",
       "description": "从设计、读时方式和日常保养观察腕表文化。",
-      "image": "watch.jpg",
+      "image": "watch-alt.jpg",
       "articles": [
         {
           "id": "watch-2-1",
@@ -86,7 +86,7 @@
       "name": "街头步履",
       "category": "鞋子",
       "description": "从通勤与穿搭出发，探索适合不同日常场合的鞋履。",
-      "image": "shoes.jpg",
+      "image": "shoes-alt.jpg",
       "articles": [
         {
           "id": "shoes-2-1",
@@ -140,7 +140,7 @@
       "name": "阅读夜航",
       "category": "图书",
       "description": "围绕文学阅读、故事视角和阅读交流展开的慢读空间。",
-      "image": "books.jpg",
+      "image": "books-alt.jpg",
       "articles": [
         {
           "id": "books-2-1",
@@ -194,7 +194,7 @@
       "name": "慢饮手记",
       "category": "咖啡",
       "description": "从器具维护到饮用场景，记录轻松、实用的日常咖啡体验。",
-      "image": "coffee.jpg",
+      "image": "coffee-alt.jpg",
       "articles": [
         {
           "id": "coffee-2-1",
@@ -221,7 +221,7 @@
       "name": "山野观察",
       "category": "户外",
       "description": "关注徒步路线、天气和行前准备，强调量力而行。",
-      "image": "outdoor.jpg",
+      "image": "hero.jpg",
       "articles": [
         {
           "id": "outdoor-1-1",
@@ -302,7 +302,7 @@
       "name": "摄影漫游",
       "category": "摄影",
       "description": "用影像讲述旅途与城市故事，关注选片、备份和拍摄礼仪。",
-      "image": "camera.jpg",
+      "image": "camera-alt.jpg",
       "articles": [
         {
           "id": "camera-2-1",
@@ -356,7 +356,7 @@
       "name": "耳机研究室",
       "category": "耳机",
       "description": "聚焦耳机选购、佩戴舒适度与设备维护。",
-      "image": "audio.jpg",
+      "image": "audio-alt.jpg",
       "articles": [
         {
           "id": "audio-2-1",
@@ -410,7 +410,7 @@
       "name": "数码观察",
       "category": "数码",
       "description": "从接口、存储和设备维护角度认识日常数码工具。",
-      "image": "computer.jpg",
+      "image": "computer-alt.jpg",
       "articles": [
         {
           "id": "computer-2-1",
@@ -464,7 +464,7 @@
       "name": "周末旅行家",
       "category": "旅行",
       "description": "分享城市周末路线的设计思路和轻松探索的方式。",
-      "image": "travel.jpg",
+      "image": "travel-alt.jpg",
       "articles": [
         {
           "id": "travel-2-1",
@@ -491,7 +491,7 @@
       "name": "居住灵感",
       "category": "家居",
       "description": "围绕小空间布局、照明和物品收纳探索居住效率。",
-      "image": "home.jpg",
+      "image": "home-lamp.jpg",
       "articles": [
         {
           "id": "home-1-1",
@@ -572,7 +572,7 @@
       "name": "运动生活",
       "category": "健身",
       "description": "为忙碌日常寻找可持续的活动方式，重视舒适与安全。",
-      "image": "fitness.jpg",
+      "image": "fitnesscoach.jpg",
       "articles": [
         {
           "id": "fitness-2-1",
@@ -626,7 +626,7 @@
       "name": "植物日常",
       "category": "绿植",
       "description": "记录植物观察与养护日志，关注空间布置和长期变化。",
-      "image": "plants.jpg",
+      "image": "botanical.jpg",
       "articles": [
         {
           "id": "plants-2-1",
@@ -653,7 +653,7 @@
       "name": "安心门锁",
       "category": "开锁",
       "description": "提供门锁维护与正规上门服务的选择提示。",
-      "image": "home.jpg",
+      "image": "lock.jpg",
       "articles": [
         {
           "id": "lock-1-1",
@@ -680,7 +680,7 @@
       "name": "家务安排手册",
       "category": "家政",
       "description": "从家庭清洁频率到服务沟通，整理日常家务方法。",
-      "image": "home.jpg",
+      "image": "housekeeping.jpg",
       "articles": [
         {
           "id": "housekeeping-1-1",
@@ -707,7 +707,7 @@
       "name": "安心陪护笔记",
       "category": "保姆",
       "description": "围绕家庭照护、工作范围和服务交接提供参考。",
-      "image": "home.jpg",
+      "image": "caregiver.jpg",
       "articles": [
         {
           "id": "caregiver-1-1",
@@ -734,7 +734,7 @@
       "name": "一餐有序",
       "category": "做饭",
       "description": "从备餐计划、食材收纳和厨房沟通认识家庭餐食服务。",
-      "image": "kitchen.jpg",
+      "image": "kitchen-alt.jpg",
       "articles": [
         {
           "id": "cooking-1-1",
@@ -761,7 +761,7 @@
       "name": "学习陪伴站",
       "category": "家教",
       "description": "交流学习目标、课堂反馈和家校沟通方法。",
-      "image": "books.jpg",
+      "image": "tutoring.jpg",
       "articles": [
         {
           "id": "tutoring-1-1",
@@ -788,7 +788,7 @@
       "name": "搬家准备室",
       "category": "搬家",
       "description": "整理打包、搬运和搬家当天的安排。",
-      "image": "suitcase.jpg",
+      "image": "moving.jpg",
       "articles": [
         {
           "id": "moving-1-1",
@@ -815,7 +815,7 @@
       "name": "家电维修观察",
       "category": "家电维修",
       "description": "帮助读者记录故障现象并与维修人员清楚沟通。",
-      "image": "home.jpg",
+      "image": "repair.jpg",
       "articles": [
         {
           "id": "repair-1-1",
@@ -842,7 +842,7 @@
       "name": "水电日常课",
       "category": "水电维修",
       "description": "介绍家庭水电问题的观察和报修准备。",
-      "image": "kitchen.jpg",
+      "image": "plumbing.jpg",
       "articles": [
         {
           "id": "plumbing-1-1",
@@ -869,7 +869,7 @@
       "name": "毛球生活社",
       "category": "宠物照护",
       "description": "分享宠物日常照护与寄养准备。",
-      "image": "plants.jpg",
+      "image": "pets.jpg",
       "articles": [
         {
           "id": "pets-1-1",
@@ -896,7 +896,7 @@
       "name": "长者生活手记",
       "category": "长者陪伴",
       "description": "关注长者日常活动和家人之间的信息沟通。",
-      "image": "home.jpg",
+      "image": "elder.jpg",
       "articles": [
         {
           "id": "elder-1-1",
@@ -923,7 +923,7 @@
       "name": "亲子成长角",
       "category": "育儿照护",
       "description": "关注儿童照护交接、亲子活动与服务边界。",
-      "image": "home.jpg",
+      "image": "childcare.jpg",
       "articles": [
         {
           "id": "childcare-1-1",
@@ -950,7 +950,7 @@
       "name": "重要日子计划",
       "category": "活动策划",
       "description": "从预算、场地和沟通角度规划家庭聚会与庆典。",
-      "image": "hero.jpg",
+      "image": "events.jpg",
       "articles": [
         {
           "id": "events-1-1",
@@ -977,7 +977,7 @@
       "name": "生活法律常识",
       "category": "法律咨询",
       "description": "介绍整理问题和准备咨询材料的基本方法。",
-      "image": "books.jpg",
+      "image": "legal.jpg",
       "articles": [
         {
           "id": "legal-1-1",
@@ -1004,7 +1004,7 @@
       "name": "职业方向工作室",
       "category": "职业咨询",
       "description": "为职业探索、简历整理和面试准备提供思路。",
-      "image": "computer.jpg",
+      "image": "career.jpg",
       "articles": [
         {
           "id": "career-1-1",
@@ -1031,7 +1031,7 @@
       "name": "出行养护笔记",
       "category": "汽车养护",
       "description": "围绕用车检查和养护预约整理信息。",
-      "image": "travel.jpg",
+      "image": "autocare.jpg",
       "articles": [
         {
           "id": "autocare-1-1",
@@ -1058,7 +1058,7 @@
       "name": "衣物照护指南",
       "category": "洗衣护理",
       "description": "介绍衣物标签、洗护交接与日常整理。",
-      "image": "home.jpg",
+      "image": "laundry.jpg",
       "articles": [
         {
           "id": "laundry-1-1",
@@ -1085,7 +1085,7 @@
       "name": "整理生活实验",
       "category": "收纳整理",
       "description": "用可持续的习惯规划家庭物品和空间。",
-      "image": "home.jpg",
+      "image": "organizing.jpg",
       "articles": [
         {
           "id": "organizing-1-1",
@@ -1112,7 +1112,7 @@
       "name": "语言交流手记",
       "category": "翻译服务",
       "description": "交流翻译需求、资料准备和成果校对。",
-      "image": "books.jpg",
+      "image": "translation.jpg",
       "articles": [
         {
           "id": "translation-1-1",
@@ -1139,7 +1139,7 @@
       "name": "阳台绿意日记",
       "category": "园艺服务",
       "description": "关注植物种植环境、维护和园艺服务沟通。",
-      "image": "plants.jpg",
+      "image": "gardening.jpg",
       "articles": [
         {
           "id": "gardening-1-1",
@@ -1166,7 +1166,7 @@
       "name": "情绪与生活",
       "category": "心理咨询",
       "description": "提供寻找正规心理支持与日常情绪记录的思路。",
-      "image": "books.jpg",
+      "image": "wellbeing.jpg",
       "articles": [
         {
           "id": "wellbeing-1-1",
@@ -1193,7 +1193,7 @@
       "name": "循序运动课堂",
       "category": "运动指导",
       "description": "从个人目标出发了解运动计划和指导沟通。",
-      "image": "fitness.jpg",
+      "image": "fitnesscoach-alt.jpg",
       "articles": [
         {
           "id": "fitnesscoach-1-1",
@@ -1220,7 +1220,7 @@
       "name": "数码帮手手记",
       "category": "电脑维修",
       "description": "整理设备故障、数据备份和维修交接方法。",
-      "image": "computer.jpg",
+      "image": "techhelp.jpg",
       "articles": [
         {
           "id": "techhelp-1-1",
@@ -1247,7 +1247,7 @@
       "name": "租住信息观察",
       "category": "租房服务",
       "description": "交流看房、签约和入住交接中需要核对的事项。",
-      "image": "home.jpg",
+      "image": "housing.jpg",
       "articles": [
         {
           "id": "housing-1-1",
@@ -1273,283 +1273,563 @@
   "ads": [
     {
       "id": "ad-watch",
-      "title": "腕表 · 发现更好的日常",
+      "title": "把一片松林戴在手腕上",
       "category": "手表",
-      "description": "一则与手表有关的示例广告，点击了解更多。",
-      "productName": "腕表",
+      "description": "深绿表盘配浅色时标，外圈留给细密的分钟刻度。干邑色皮表带随手腕弯出弧度，穿衬衫或针织衫都好搭。",
+      "productName": "林间 03 机械腕表",
       "image": "watch.jpg"
     },
     {
       "id": "ad-shoes",
-      "title": "运动鞋 · 发现更好的日常",
+      "title": "下班后，去河边跑三公里",
       "category": "鞋子",
-      "description": "一则与跑鞋有关的示例广告，点击了解更多。",
-      "productName": "运动鞋",
+      "description": "轻量网面给脚趾留出活动空间，鞋跟内侧增加一圈软衬。适合常跑路面平坦的公园和城市绿道。",
+      "productName": "赤线缓震跑鞋",
       "image": "shoes.jpg"
     },
     {
       "id": "ad-books",
-      "title": "书籍 · 发现更好的日常",
+      "title": "寄往山里的一封迟到回信",
       "category": "图书",
-      "description": "一则与图书有关的示例广告，点击了解更多。",
-      "productName": "书籍",
+      "description": "邮差沿旧铁路线逐站寻找收信人，途中遇见六位搬离故乡的旅客。短篇彼此相连，书后附一张手绘车站地图。",
+      "productName": "《山脚下的信箱》",
       "image": "books.jpg"
     },
     {
       "id": "ad-coffee",
-      "title": "咖啡器具 · 发现更好的日常",
+      "title": "从熟果香喝到可可尾韵",
       "category": "咖啡",
-      "description": "一则与咖啡有关的示例广告，点击了解更多。",
-      "productName": "咖啡器具",
+      "description": "中浅烘焙，建议先用手冲感受放凉后的甜感。每袋分装为四小包，喝完一包再拆下一包，适合周末慢慢试。",
+      "productName": "半山日晒咖啡豆",
       "image": "coffee.jpg"
     },
     {
       "id": "ad-outdoor",
-      "title": "户外装备 · 发现更好的日常",
+      "title": "把清晨的山色留给帐门",
       "category": "户外",
-      "description": "一则与户外有关的示例广告，点击了解更多。",
-      "productName": "户外装备",
+      "description": "双开门设计方便同伴分别进出，前厅能放两双鞋。内外帐分袋收纳，返程后更容易把潮湿的外帐单独晾开。",
+      "productName": "山谷双人帐",
       "image": "outdoor.jpg"
     },
     {
       "id": "ad-camera",
-      "title": "摄影器材 · 发现更好的日常",
+      "title": "借一支定焦镜头过周末",
       "category": "摄影",
-      "description": "一则与摄影有关的示例广告，点击了解更多。",
-      "productName": "摄影器材",
+      "description": "按相机卡口选择人像或街拍焦段。取件时当面试装，对照清单核验镜片、遮光罩和镜头盖，确认押金及归还时间。",
+      "productName": "暗房周末租赁",
       "image": "camera.jpg"
     },
     {
       "id": "ad-audio",
-      "title": "耳机 · 发现更好的日常",
+      "title": "给夜里的整张专辑留点空间",
       "category": "耳机",
-      "description": "一则与音频有关的示例广告，点击了解更多。",
-      "productName": "耳机",
+      "description": "包耳式软垫搭配可调头梁，适合坐在书桌前完整听一张唱片。配有可拆连接线，使用前可按设备接口选版本。",
+      "productName": "留声头戴耳机",
       "image": "audio.jpg"
     },
     {
       "id": "ad-computer",
-      "title": "电脑配件 · 发现更好的日常",
+      "title": "给鼠标多留一掌宽的空间",
       "category": "数码",
-      "description": "一则与数码有关的示例广告，点击了解更多。",
-      "productName": "电脑配件",
+      "description": "精简数字区，保留独立方向键。低矮键帽下有两种手感可选，写长文和频繁切换窗口都能先试再决定。",
+      "productName": "方格矮轴键盘",
       "image": "computer.jpg"
     },
     {
       "id": "ad-travel",
-      "title": "旅行装备 · 发现更好的日常",
+      "title": "只背一只包，周五就出发",
       "category": "旅行",
-      "description": "一则与旅行有关的示例广告，点击了解更多。",
-      "productName": "旅行装备",
+      "description": "前袋留给车票和钥匙，背部夹层单独放电脑。主仓可平摊打开，按两天一夜的换洗清单分区打包。",
+      "productName": "过站轻旅背包",
       "image": "travel.jpg"
     },
     {
       "id": "ad-home",
-      "title": "家居用品 · 发现更好的日常",
+      "title": "卧室换上柔和的燕麦色",
       "category": "家居",
-      "description": "一则与家居有关的示例广告，点击了解更多。",
-      "productName": "家居用品",
+      "description": "被套四角缝有固定带，枕套采用内折封口。燕麦色和浅灰色可混搭，选购前先核对现有被芯的长宽。",
+      "productName": "晚安水洗棉套件",
       "image": "home.jpg"
     },
     {
       "id": "ad-fitness",
-      "title": "运动装备 · 发现更好的日常",
+      "title": "下课后，给自己留一段训练时间",
       "category": "健身",
-      "description": "一则与健身有关的示例广告，点击了解更多。",
-      "productName": "运动装备",
+      "description": "按次预约器械区，入场前可查看各时段人数。第一次到店有场地介绍，先了解器械调节方式与使用规则。",
+      "productName": "格间训练通票",
       "image": "fitness.jpg"
     },
     {
       "id": "ad-plants",
-      "title": "室内绿植 · 发现更好的日常",
+      "title": "在显示器旁留一小块绿",
       "category": "绿植",
-      "description": "一则与绿植有关的示例广告，点击了解更多。",
-      "productName": "室内绿植",
+      "description": "小株多肉配带排水孔的陶盆和托盘，附采光观察卡。适合有充足光线的窗边，先看看桌面一天能晒到多久太阳。",
+      "productName": "小屿桌面盆栽",
       "image": "plants.jpg"
     },
     {
       "id": "ad-lock",
-      "title": "安心门锁 · 上门开锁演示",
+      "title": "忘带钥匙，先把上门费用问清楚",
       "category": "开锁",
-      "description": "门锁打不开时，可先核验服务人员身份与上门费用；本条为虚构示例，不提供实际服务。",
-      "productName": "上门开锁服务",
-      "image": "home.jpg"
+      "description": "预约时说明门锁类型与所在区域，分开核对上门费、夜间费用和材料费。师傅到场后先核验合法居住证明，再确认服务方案。",
+      "productName": "邻钥上门开锁",
+      "image": "lock.jpg"
     },
     {
       "id": "ad-housekeeping",
-      "title": "清风家务 · 居家保洁演示",
+      "title": "把窗槽里那一圈灰也算进去",
       "category": "家政",
-      "description": "按房间和清洁项目沟通上门保洁需求；这是虚构广告示例。",
-      "productName": "上门保洁",
-      "image": "home.jpg"
+      "description": "客厅、卧室按窗扇数量估时，室内玻璃、窗框与滑轨分别清理。高空外窗不在常规范围，预约前可逐项确认。",
+      "productName": "晴窗深度清洁",
+      "image": "housekeeping.jpg"
     },
     {
       "id": "ad-caregiver",
-      "title": "温暖陪伴 · 家庭照护演示",
+      "title": "晚饭备好，家人到家就能开餐",
       "category": "保姆",
-      "description": "了解日常陪伴、餐食协助等服务内容和双方约定；这是虚构广告示例。",
-      "productName": "家庭保姆",
-      "image": "home.jpg"
+      "description": "白班服务可组合采购、家庭备餐与洗晒衣物。试工前共同确定作息、餐食口味和工作边界，按周核对代购支出。",
+      "productName": "和邻白班保姆",
+      "image": "caregiver.jpg"
     },
     {
       "id": "ad-cooking",
-      "title": "家常厨房 · 上门做饭演示",
+      "title": "朋友来家里，厨房交给掌勺人",
       "category": "做饭",
-      "description": "按家庭口味与食材偏好沟通备餐安排；这是虚构广告示例。",
-      "productName": "上门做饭",
-      "image": "kitchen.jpg"
+      "description": "三到六人的早午餐可搭配热食、果盘和饮品。提前沟通食物过敏、现有厨具和采购预算，餐后按约定清理灶台。",
+      "productName": "一桌周末早午餐",
+      "image": "cooking.jpg"
     },
     {
       "id": "ad-tutoring",
-      "title": "循序学习 · 课业辅导演示",
+      "title": "带一道卡住的题来试讲",
       "category": "家教",
-      "description": "围绕学习目标安排辅导与反馈；这是虚构示例，不构成成绩承诺。",
-      "productName": "家教辅导",
-      "image": "books.jpg"
+      "description": "先请学生讲出做到哪一步，再一起拆解思路，最后换一道同类题独立尝试。课后带走一份错因笔记，方便下次回顾。",
+      "productName": "知页学习家教",
+      "image": "tutoring.jpg"
     },
     {
       "id": "ad-moving",
-      "title": "轻装搬运 · 搬家预约演示",
+      "title": "一个人的家，一趟小车装得下吗",
       "category": "搬家",
-      "description": "根据物品数量、楼层和服务范围沟通搬运计划；这是虚构广告示例。",
-      "productName": "搬家服务",
-      "image": "suitcase.jpg"
+      "description": "按箱数和最大件尺寸估算车型，提前核对楼层、电梯、停车距离与搬运费。书桌和床架可单独勾选拆装服务。",
+      "productName": "短途小居搬家",
+      "image": "moving.jpg"
     },
     {
       "id": "ad-repair",
-      "title": "好帮手 · 家电检修演示",
+      "title": "烤箱预热慢，先安排一次检测",
       "category": "家电维修",
-      "description": "上门前可先说明品牌、型号和故障现象；这是虚构广告示例。",
-      "productName": "家电维修",
-      "image": "home.jpg"
+      "description": "登记型号、使用年限和异常表现，预约厨房电器上门检查。先列检测费用，再按故障说明配件与工时，确认后维修。",
+      "productName": "灶边家电报修",
+      "image": "repair.jpg"
     },
     {
       "id": "ad-plumbing",
-      "title": "邻里水电 · 上门检修演示",
+      "title": "龙头关紧了，水还在滴",
       "category": "水电维修",
-      "description": "围绕水管和电路故障提供服务沟通示例；这是虚构广告。",
-      "productName": "水电维修",
-      "image": "kitchen.jpg"
+      "description": "说明漏水位置、龙头款式和出现时间，预约师傅上门确认原因。可更换的配件和人工单独报价，结束后一起试水验收。",
+      "productName": "滴答卫浴维修",
+      "image": "plumbing.jpg"
     },
     {
       "id": "ad-pets",
-      "title": "小爪陪伴 · 宠物照护演示",
+      "title": "你出差的三天，猫咪照常吃饭",
       "category": "宠物照护",
-      "description": "以宠物习惯和照护范围为基础沟通寄养安排；这是虚构广告示例。",
-      "productName": "宠物照护",
-      "image": "plants.jpg"
+      "description": "按原先作息添粮、换水和清理猫砂，每次服务后发送喂养记录。提前确认入户交接、躲藏位置和异常情况联系人。",
+      "productName": "橘子上门喂猫",
+      "image": "pets.jpg"
     },
     {
       "id": "ad-elder",
-      "title": "夕阳相伴 · 长者陪伴演示",
+      "title": "把周三下午留给长辈的爱好",
       "category": "长者陪伴",
-      "description": "围绕散步陪同与日常交流协商服务内容；这是虚构示例，不替代医疗护理。",
-      "productName": "长者陪伴",
-      "image": "home.jpg"
+      "description": "从读报、下棋和整理相册中选一项长辈喜欢的活动。征得本人同意后再向家人反馈陪伴情况，服务不含医疗护理。",
+      "productName": "银铃日常陪伴",
+      "image": "elder.jpg"
     },
     {
       "id": "ad-childcare",
-      "title": "童伴时光 · 儿童照护演示",
+      "title": "一盒积木，搭一座会开门的城",
       "category": "育儿照护",
-      "description": "沟通照护时段、交接人员及儿童日常习惯；这是虚构广告示例。",
-      "productName": "儿童照护",
-      "image": "home.jpg"
+      "description": "监护人和孩子一起用积木分工搭建，再轮流介绍自己的小店。活动按年龄分组，预约时可了解材料与陪同要求。",
+      "productName": "豆芽亲子工坊",
+      "image": "childcare.jpg"
     },
     {
       "id": "ad-events",
-      "title": "相聚时刻 · 活动策划演示",
+      "title": "十二个人的小聚，也有座位卡",
       "category": "活动策划",
-      "description": "记录聚会需求，讨论场地和流程安排；这是虚构广告示例。",
-      "productName": "活动策划",
-      "image": "hero.jpg"
+      "description": "按桌长和用餐方式安排低矮花艺、桌布与席位卡，先看色板再定花材。进场搭建、撤场和器具归还时间写进同一张表。",
+      "productName": "花间餐桌布置",
+      "image": "events.jpg"
     },
     {
       "id": "ad-legal",
-      "title": "明理咨询 · 法律咨询演示",
+      "title": "把一叠材料整理成一页时间线",
       "category": "法律咨询",
-      "description": "整理事实、时间线及材料后寻求专业意见；这是虚构示例，不构成法律建议。",
-      "productName": "法律咨询",
-      "image": "books.jpg"
+      "description": "按日期梳理合同、收据和往来记录，列出目前缺少的材料与想问的问题。适合首次咨询前准备，具体意见请向执业律师确认。",
+      "productName": "明约咨询准备",
+      "image": "legal.jpg"
     },
     {
       "id": "ad-career",
-      "title": "下一步 · 职业咨询演示",
+      "title": "讲清楚你在项目里做了什么",
       "category": "职业咨询",
-      "description": "结合个人经历梳理目标和求职材料；这是虚构示例，不承诺录用结果。",
-      "productName": "职业咨询",
-      "image": "computer.jpg"
+      "description": "带一个意向岗位和一段真实项目经历，先做十五分钟模拟问答。复盘时对照追问记录，找出回答里缺少的事实和细节。",
+      "productName": "下一站模拟面试",
+      "image": "career.jpg"
     },
     {
       "id": "ad-autocare",
-      "title": "一路安心 · 汽车养护演示",
+      "title": "这次保养，逐项读懂费用单",
       "category": "汽车养护",
-      "description": "沟通车辆情况、检查项目与费用明细；这是虚构广告示例。",
-      "productName": "汽车养护",
-      "image": "travel.jpg"
+      "description": "根据车型、里程和车辆手册核对保养项目。工时与耗材分别列明，涉及新增项目时先与车主沟通，再安排施工。",
+      "productName": "行程基础保养",
+      "image": "autocare.jpg"
     },
     {
       "id": "ad-laundry",
-      "title": "洁净衣橱 · 洗衣护理演示",
+      "title": "装好一篮衣服，上门收送",
       "category": "洗衣护理",
-      "description": "根据衣物材质和护理标签沟通清洗需求；这是虚构广告示例。",
-      "productName": "洗衣护理",
-      "image": "home.jpg"
+      "description": "取件时核对数量、洗护标签和已有污渍，按材质区分日常洗与特殊护理。完成后可预约晚间送回，省去来回跑店。",
+      "productName": "风干衣物取送",
+      "image": "laundry.jpg"
     },
     {
       "id": "ad-organizing",
-      "title": "有序空间 · 收纳整理演示",
+      "title": "常穿的十件衣服，伸手就拿到",
       "category": "收纳整理",
-      "description": "先梳理空间和物品，再讨论整理范围；这是虚构广告示例。",
-      "productName": "收纳整理",
-      "image": "home.jpg"
+      "description": "按一周穿衣习惯重新划分悬挂区与叠放区。先试用家里已有的衣架和收纳盒，需要添置时再一起核对尺寸。",
+      "productName": "有序换季衣橱",
+      "image": "organizing.jpg"
     },
     {
       "id": "ad-translation",
-      "title": "通语言 · 翻译服务演示",
+      "title": "从一页说明书开始试译",
       "category": "翻译服务",
-      "description": "提前说明语种、用途与交付格式；这是虚构广告示例。",
-      "productName": "翻译服务",
-      "image": "books.jpg"
+      "description": "提供原文、目标读者与常用术语，先对照一页样稿确认语气。交付时同步核对型号、计量单位和表格，另附术语清单。",
+      "productName": "双页产品翻译",
+      "image": "translation.jpg"
     },
     {
       "id": "ad-gardening",
-      "title": "小园计划 · 园艺维护演示",
+      "title": "根系挤满了花盆，该搬家了",
       "category": "园艺服务",
-      "description": "根据空间采光与植物状态讨论养护安排；这是虚构广告示例。",
-      "productName": "园艺维护",
-      "image": "plants.jpg"
+      "description": "按植物品种与根团大小准备新盆和基质。可选择自备盆器，服务后带走旧土，并留下换盆初期的光照与浇水提示。",
+      "productName": "一铲换盆服务",
+      "image": "gardening.jpg"
     },
     {
       "id": "ad-wellbeing",
-      "title": "倾听空间 · 心理咨询演示",
+      "title": "给今天的心情留三行字",
       "category": "心理咨询",
-      "description": "可以先了解咨询方式、专业资质和隐私约定；这是虚构示例，不提供诊疗。",
-      "productName": "心理咨询",
-      "image": "books.jpg"
+      "description": "用日期、情境和当时感受写下日常片段，留一页放想在下次咨询时讨论的问题。纸本由自己保管，是否分享由你决定。",
+      "productName": "微雨情绪手记",
+      "image": "wellbeing.jpg"
     },
     {
       "id": "ad-fitnesscoach",
-      "title": "自在运动 · 运动指导演示",
+      "title": "第一次跟练，先找舒服的节奏",
       "category": "运动指导",
-      "description": "按个人情况讨论动作、节奏和训练安排；这是虚构示例，不作效果承诺。",
-      "productName": "运动指导",
-      "image": "fitness.jpg"
+      "description": "教练带领热身、基础动作与放松，每个动作提供不同难度。开课前可说明运动经历与限制，再选择适合自己的组别。",
+      "productName": "同频小班训练",
+      "image": "fitnesscoach.jpg"
     },
     {
       "id": "ad-techhelp",
-      "title": "电脑帮手 · 设备维修演示",
+      "title": "电脑不开机，先拿到检测清单",
       "category": "电脑维修",
-      "description": "先记录设备型号和故障，并讨论检测及隐私保护；这是虚构广告示例。",
-      "productName": "电脑维修",
-      "image": "computer.jpg"
+      "description": "记录开机表现与近期异常，分别列出检测、配件和人工费用。涉及硬盘更换或系统重装时，先确认资料备份与处理范围。",
+      "productName": "芯桥电脑检修",
+      "image": "techhelp.jpg"
     },
     {
       "id": "ad-housing",
-      "title": "安居指南 · 租房咨询演示",
+      "title": "同一套房，白天和傍晚都看一遍",
       "category": "租房服务",
-      "description": "整理地点、通勤和预算等需求；这是虚构示例，不提供真实房源。",
-      "productName": "租房咨询",
-      "image": "home.jpg"
+      "description": "用一份比较表记录通勤、采光、噪声和每月固定支出。可并排比较三套备选房源，另有一页专门记下需要向出租方确认的问题。",
+      "productName": "住处看房清单",
+      "image": "housing.jpg"
+    },
+    {
+      "id": "ad-watch-2",
+      "title": "跑过一圈，轻触记下分段",
+      "category": "手表",
+      "description": "从热身到间歇训练，表盘上只留配速、圈数和计时。换一条柔软的运动表带，下雨天跑完也方便擦干。",
+      "productName": "跃点运动表",
+      "image": "watch-alt.jpg"
+    },
+    {
+      "id": "ad-shoes-2",
+      "title": "复古酒红，配一条卷边牛仔裤",
+      "category": "鞋子",
+      "description": "低帮鞋口露出袜边，浅色橡胶包边与酒红帆布形成对比。另附一副同色鞋带，出门前换个搭配。",
+      "productName": "巷口低帮帆布鞋",
+      "image": "shoes-alt.jpg"
+    },
+    {
+      "id": "ad-books-2",
+      "title": "从菜市场读懂一座城",
+      "category": "图书",
+      "description": "三本口袋书分写街市、渡口和旧电影院。每册附步行路线与访问手记，挑一本，周末照着书里的路走一遍。",
+      "productName": "折页城市文库",
+      "image": "books-alt.jpg"
+    },
+    {
+      "id": "ad-coffee-2",
+      "title": "今晚浸一包，明早加冰和奶",
+      "category": "咖啡",
+      "description": "独立滤袋适合放进带盖冷水壶。按包装说明冷藏浸泡，早晨取出滤包，试试加燕麦奶或一小片橙皮。",
+      "productName": "午后冷萃包",
+      "image": "coffee-alt.jpg"
+    },
+    {
+      "id": "ad-outdoor-2",
+      "title": "拧上壶盖，就去下一段山路",
+      "category": "户外",
+      "description": "提环可以单手拿起，宽口方便放冰块和伸入杯刷。壶身有哑光触感，出发前可按背包侧袋尺寸选容量。",
+      "productName": "栖野随行水壶",
+      "image": "outdoor-alt.jpg"
+    },
+    {
+      "id": "ad-camera-2",
+      "title": "一张白纸，练出三种窗边光",
+      "category": "摄影",
+      "description": "用家里的杯子当主角，试拍顺光、侧光和逆光。带着三张原片参加小组讲评，比较反光板的位置怎样改变阴影。",
+      "productName": "光栈静物摄影课",
+      "image": "camera-alt.jpg"
+    },
+    {
+      "id": "ad-audio-2",
+      "title": "在会议与歌单之间切换",
+      "category": "耳机",
+      "description": "通勤时用蓝牙，回到书桌也能接线听歌。麦克风静音键放在耳罩侧边，随附收纳袋，方便装进电脑包。",
+      "productName": "雾白双模耳机",
+      "image": "audio-alt.jpg"
+    },
+    {
+      "id": "ad-computer-2",
+      "title": "从自习室带到工作台",
+      "category": "数码",
+      "description": "左右两侧留有指腹着力面，底部收纳无线接收器。浅色外壳搭配细纹滚轮，装进小号笔袋就能带走。",
+      "productName": "云迹随行鼠标",
+      "image": "mouse.jpg"
+    },
+    {
+      "id": "ad-travel-2",
+      "title": "落地之后，先搭哪班车",
+      "category": "旅行",
+      "description": "手册把机场到市区的换乘、行李寄存与末班车核对项放在一页。另有晴天和雨天两条散步路线，可自由拼合。",
+      "productName": "云路周末航线手册",
+      "image": "travel-alt.jpg"
+    },
+    {
+      "id": "ad-home-2",
+      "title": "把灯光挪到书页这一侧",
+      "category": "家居",
+      "description": "可调灯头让光落在翻开的书上，灯罩收住侧面的亮光。夹座与底座分开选择，窄床头柜也能留出放水杯的位置。",
+      "productName": "半月阅读灯",
+      "image": "home-lamp.jpg"
+    },
+    {
+      "id": "ad-fitness-2",
+      "title": "上次用了多重，翻一页就知道",
+      "category": "健身",
+      "description": "每页能记动作、重量、组数和主观感受。周末把四次训练摊开对照，再决定下一周的安排，另留一栏记录休息。",
+      "productName": "起势训练日志",
+      "image": "fitness-alt.jpg"
+    },
+    {
+      "id": "ad-plants-2",
+      "title": "等一片新叶慢慢展开",
+      "category": "绿植",
+      "description": "按窗边光照选择一株幼苗，随盒附可写日期的插牌和四周观察页。记录叶色、盆土和新芽，看看它更喜欢哪处角落。",
+      "productName": "初叶绿植认养盒",
+      "image": "botanical.jpg"
+    },
+    {
+      "id": "ad-lock-2",
+      "title": "换智能锁之前，先量好这扇门",
+      "category": "开锁",
+      "description": "预约勘测门厚、开合方向和现有锁具规格。报价单会列明拆装与配件费用，完工后由住户自行设置使用权限。",
+      "productName": "门前智能锁服务",
+      "image": "lock-alt.jpg"
+    },
+    {
+      "id": "ad-housekeeping-2",
+      "title": "两小时，先打理最常用的地方",
+      "category": "家政",
+      "description": "从灶台、洗手池和地面中选出优先区域。可备注自备工具、宠物情况与不宜使用的清洁剂，到场后再核对清单。",
+      "productName": "柚白钟点保洁",
+      "image": "housekeeping-alt.jpg"
+    },
+    {
+      "id": "ad-caregiver-2",
+      "title": "请住家保姆，先聊一聊日常作息",
+      "category": "保姆",
+      "description": "围绕家庭人数、房间安排、家务量和休息日筛选人选。面谈时核对人员信息与过往经验，再安排双方认可的试工时段。",
+      "productName": "安家住家保姆匹配",
+      "image": "caregiver-alt.jpg"
+    },
+    {
+      "id": "ad-cooking-2",
+      "title": "两菜一汤，按冰箱里的食材下单",
+      "category": "做饭",
+      "description": "列出已有蔬菜和肉类，搭配三天不重复的家常菜单。可选代买缺少的食材，菜金和上门做饭费用分开列出。",
+      "productName": "小灶上门做饭",
+      "image": "kitchen-alt.jpg"
+    },
+    {
+      "id": "ad-tutoring-2",
+      "title": "把窗台上的植物画成明信片",
+      "category": "家教",
+      "description": "从铅笔轮廓到水彩叠色，跟着老师完成一张小幅静物画。按已有画材安排练习，上课前可先看材料清单。",
+      "productName": "拾色美术陪练",
+      "image": "tutoring-alt.jpg"
+    },
+    {
+      "id": "ad-moving-2",
+      "title": "新房晚交几天，行李先有个去处",
+      "category": "搬家",
+      "description": "旧房取件时逐箱贴号并拍照交接，按箱数与寄存天数计费。确定入住日期后再约送达，贵重物品请自行保管。",
+      "productName": "中转箱短期寄存",
+      "image": "moving-alt.jpg"
+    },
+    {
+      "id": "ad-repair-2",
+      "title": "家里的小电器，修还是换",
+      "category": "家电维修",
+      "description": "送检前核对机身与配件清单，检测后提供维修报价和预计取件时间。若决定不修，可按事先约定的费用取回原机。",
+      "productName": "匠心小家电检修",
+      "image": "repair-alt.jpg"
+    },
+    {
+      "id": "ad-plumbing-2",
+      "title": "入住前约一次全屋水电检查",
+      "category": "水电维修",
+      "description": "按房间记录水管、插座和照明的使用情况，由具备相应资质的人员逐项检查。现场列出待修项目，业主确认后另约施工。",
+      "productName": "邻工水电检修",
+      "image": "plumbing-alt.jpg"
+    },
+    {
+      "id": "ad-pets-2",
+      "title": "下班晚一点，散步照原计划",
+      "category": "宠物照护",
+      "description": "首次先和主人一起走一段熟悉的路线，了解牵引方式和需要避开的地点。之后按次预约，回来后反馈时长与饮水情况。",
+      "productName": "小尾巴遛犬",
+      "image": "pets-alt.jpg"
+    },
+    {
+      "id": "ad-elder-2",
+      "title": "沿着熟悉的街区，慢慢走一圈",
+      "category": "长者陪伴",
+      "description": "由长者决定散步目的地，提前看好沿途座椅、无障碍通道和返程安排。可约固定时段，天气不合适时改为室内陪伴。",
+      "productName": "树影同行计划",
+      "image": "elder-alt.jpg"
+    },
+    {
+      "id": "ad-childcare-2",
+      "title": "跟着孩子的镜头，找家里的颜色",
+      "category": "育儿照护",
+      "description": "在监护人陪同下，孩子用玩具相机找出三件同色物品，再把发现画下来。活动结束，带走一张亲手制作的颜色卡。",
+      "productName": "小相册童趣陪伴",
+      "image": "childcare-alt.jpg"
+    },
+    {
+      "id": "ad-events-2",
+      "title": "把签到、投影和彩排排进一天",
+      "category": "活动策划",
+      "description": "从场地踏勘到现场控时，逐项安排话筒、屏幕、座席和会间茶歇。会前提供流程表，标明每个环节的负责人和交接时间。",
+      "productName": "序场小型会务",
+      "image": "events-alt.jpg"
+    },
+    {
+      "id": "ad-legal-2",
+      "title": "签名前，读懂付款与解除条款",
+      "category": "法律咨询",
+      "description": "用虚构合同练习标记交付日期、款项条件和解除方式。附一份可打印的提问单，遇到具体争议时便于向专业人士咨询。",
+      "productName": "字里合同阅读课",
+      "image": "legal-alt.jpg"
+    },
+    {
+      "id": "ad-career-2",
+      "title": "让第一屏看得见你的贡献",
+      "category": "职业咨询",
+      "description": "挑两份最能代表能力的作品，按岗位要求调整展示顺序。一起核对项目目标、个人分工和结果，带走一份逐页修改清单。",
+      "productName": "简页作品集诊室",
+      "image": "career-alt.jpg"
+    },
+    {
+      "id": "ad-autocare-2",
+      "title": "长途自驾前，预留一小时看车",
+      "category": "汽车养护",
+      "description": "预约轮胎、灯光、制动与电瓶状态检查。结束后按检测结果逐项沟通，车主可带走记录，再决定是否另约维修。",
+      "productName": "远途出发检查",
+      "image": "autocare-alt.jpg"
+    },
+    {
+      "id": "ad-laundry-2",
+      "title": "领口、袖口和门襟，分区熨整",
+      "category": "洗衣护理",
+      "description": "按面料标签选择适合的整烫方式，可备注希望保留的衣褶。完成后挂装交接，适合面试、出差或重要会议前准备。",
+      "productName": "平褶衬衫精熨",
+      "image": "laundry-alt.jpg"
+    },
+    {
+      "id": "ad-organizing-2",
+      "title": "让充电线、遥控器各有去处",
+      "category": "收纳整理",
+      "description": "从进门到坐下走一遍真实动线，重新安排随手物品和公共储物区。物品去留由家人决定，结束后留下分区照片供日常复位。",
+      "productName": "顺手客厅整理",
+      "image": "organizing-alt.jpg"
+    },
+    {
+      "id": "ad-translation-2",
+      "title": "会前对人名，会中接住每一句",
+      "category": "翻译服务",
+      "description": "适合小型双语交流与项目讨论。提前核对议程、发言人和专有名词，按发言节奏安排交替传译，资料保密范围事先约定。",
+      "productName": "桥边会议口译",
+      "image": "translation-alt.jpg"
+    },
+    {
+      "id": "ad-gardening-2",
+      "title": "窗外留一排自己种的香草",
+      "category": "园艺服务",
+      "description": "记录半天日照和栏杆遮挡，挑选合适的香草种类。育苗盘、标签与移栽计划一起准备，小阳台也能从两盆试起。",
+      "productName": "小畦阳台菜园",
+      "image": "gardening-alt.jpg"
+    },
+    {
+      "id": "ad-wellbeing-2",
+      "title": "第一次心理咨询，可以先问些什么",
+      "category": "心理咨询",
+      "description": "了解初访流程、专业资质、收费、保密范围与例外，再判断是否预约。说明会仅作信息介绍，不提供诊断或紧急干预。",
+      "productName": "静室初访说明会",
+      "image": "wellbeing-alt.jpg"
+    },
+    {
+      "id": "ad-fitnesscoach-2",
+      "title": "用一段轻柔伸展开始周末",
+      "category": "运动指导",
+      "description": "在户外小组里跟随老师练习呼吸、肩颈与髋部活动。自备垫子和饮水，动作以舒适为限，雨天可改约室内场次。",
+      "productName": "舒展晨间课",
+      "image": "fitnesscoach-alt.jpg"
+    },
+    {
+      "id": "ad-techhelp-2",
+      "title": "新旧电脑交接，逐项清点资料",
+      "category": "电脑维修",
+      "description": "整理要迁移的文档、照片和常用软件清单，迁移后请机主抽查文件。账号由本人登录，旧设备上的文件由机主决定是否保留。",
+      "productName": "桌边电脑帮手",
+      "image": "techhelp-alt.jpg"
+    },
+    {
+      "id": "ad-housing-2",
+      "title": "交接钥匙前，一起走过每个房间",
+      "category": "租房服务",
+      "description": "陪同租客和出租方核对家具、电器、水电读数与已有损耗。双方确认后各留一份交接记录，照片按房间编号，便于退租时对照。",
+      "productName": "交房日陪验",
+      "image": "housing-alt.jpg"
     }
   ]
 }
