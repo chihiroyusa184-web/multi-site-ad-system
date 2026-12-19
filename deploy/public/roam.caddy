@@ -1,0 +1,38 @@
+# 漫游独立站点。Caddy 用 import 引入本文件，保留已有虚拟主机。
+xn--4rr70v.site {
+    encode gzip
+    header X-Content-Type-Options nosniff
+    header Referrer-Policy strict-origin-when-cross-origin
+    redir / /ad-v1/ 308
+    redir /ad-v1 /ad-v1/ 308
+    route {
+        rewrite /robots.txt /ad-v1/robots.txt
+        rewrite /sitemap.xml /ad-v1/sitemap.xml
+        reverse_proxy /ad-v1/* 127.0.0.1:18090
+        respond 404
+    }
+}
+www.xn--4rr70v.site, a.xn--4rr70v.site {
+    redir https://xn--4rr70v.site{uri} 308
+}
+(roam_journal) {
+    encode gzip
+    header X-Content-Type-Options nosniff
+    header Referrer-Policy strict-origin-when-cross-origin
+    @media path /assets/* /studio/*
+    handle @media {
+        root * /opt/roam-public/public/shared
+        file_server
+    }
+    handle {
+        file_server
+    }
+}
+time.xn--4rr70v.site {
+    root * /opt/roam-public/public/time
+    import roam_journal
+}
+trip.xn--4rr70v.site {
+    root * /opt/roam-public/public/trip
+    import roam_journal
+}

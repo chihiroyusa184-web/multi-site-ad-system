@@ -292,3 +292,10 @@ progress{height:10px;accent-color:var(--blue);width:100%}
  .btn{font-size:13px;padding:10px 14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.slot.standalone{display:grid;align-content:center;justify-items:center;gap:22px;padding:24px}
+.standalone img{height:240px;width:100%;border-radius:14px}
+.channel.time .standalone img{object-fit:contain}
+.directory{padding:20px 0}
+.directory ul{columns:3 220px;line-height:2;list-style:none;padding:0}
+.directory a{color:var(--blue)}

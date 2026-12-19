@@ -11,6 +11,9 @@ const image = obj => obj.id==='ad-watch' ? 'studio/watch-cover.webp' : 'assets/'
 const siteURL = id=>'site.html?id='+encodeURIComponent(id);
 const adURL = id=>'ad.html?id='+encodeURIComponent(id);
 const local = location.origin==='http://127.0.0.1:8190' || location.origin==='http://localhost:8190';
+// 双机演示专用入口。地址固定，合作站的网页参数不能指定其他接收者。
+const linked = location.origin==='http://127.0.0.1:8290';
+const official = location.origin==='https://xn--4rr70v.site';
 const icons={
  bookmark:'M6 3h12v18l-6-4-6 4z', next:'m9 6 6 6-6 6', back:'m15 6-6 6 6 6',
  check:'m4 12 5 5L20 6', bars:'M4 20V9m8 11V4m8 16v-7',
@@ -28,7 +31,7 @@ const cover = (item,lazy=true) => `<img src="${image(item)}" alt="${esc(item.nam
 const title=(label,heading,copy='')=>`<div class="heading"><small>${esc(label)}</small><h1>${esc(heading)}</h1>${copy?html`<p>${copy}</p>`:''}</div>`;
 async function api(path,body,method=body?'POST':'GET'){
  const resp=await fetch('api/'+path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store',keepalive:path==='clicks'});
- let data;try{data=await resp.json()}catch{throw Error('服务器响应异常，请确认已从 IDEA 启动项目。')}
+ let data;try{data=await resp.json()}catch{throw Error('服务暂时不可用，请稍后刷新重试。')}
  if(!resp.ok) throw Error(data.error||'请求失败，请重试');
  return data;
 }
@@ -97,14 +100,14 @@ const filters=[
 function catalogCard(item){
  const isAd=!!item.productName;
  return `<article class="card"><a href="${isAd?adURL(item.id):siteURL(item.id)}">
- <div class="photo">${cover(item)}<span class="tag">${esc(item.category)}${item.id==='ad-watch'?' · 3D':''}</span></div>
+ <div class="photo">${cover(item)}<span class="tag">${isAd?'广告 · ':''}${esc(item.category)}${item.id==='ad-watch'?' · 3D':''}</span></div>
  <h3>${esc(isAd?item.title:item.name)} ${ico('arrow-up-right')}</h3><p>${esc(item.description)}</p></a>${bookmark(item.id)}</article>`;
 }
 function library(isAd=false){
  const source=isAd?ads:sites;
  const host=$('#library');
  host.innerHTML=`<div class="section-head"><h2>${isAd?'全部广告':'探索站点'}<sup id="total"></sup></h2>
- <label class="search">${ico('search')}<input type="search" placeholder="${isAd?'搜索商品、服务或品牌':'搜索站点、文章或关键词'}" aria-label="搜索" id="search"></label></div>
+ <label class="search">${ico('search')}<input type="search" placeholder="${isAd?'搜索商品、服务或品牌':'搜索站点、文章、商品和服务'}" aria-label="搜索" id="search"></label></div>
  <div class="filters">${filters.map(([name,icon],i)=>`<button data-filter="${i}">${ico(icon)}${name}</button>`).join('')}</div>
  <div class="grid" id="cards"></div><div class="more"></div>`;
  const input=$('#search');input.value=params.get('q')||'';
@@ -114,7 +117,8 @@ function library(isAd=false){
  const items=isAd?source:[...source].sort((a,b)=>score(a)-score(b));
  function draw(){
   const key=input.value.trim().toLowerCase(), cats=filters[group][2];
-  const result=items.filter(i=>(!group||cats.includes(i.category))&&[i.category,i.name,i.title,i.productName,i.description,...(i.articles||[]).map(a=>a.title)].join(' ').toLowerCase().includes(key));
+  const pool=!isAd&&key ? items.concat(ads) : items;
+  const result=pool.filter(i=>(!group||cats.includes(i.category))&&[i.category,i.name,i.title,i.productName,i.description,...(i.articles||[]).map(a=>a.title)].join(' ').toLowerCase().includes(key));
   $('#cards').innerHTML=result.slice(0,limit).map(catalogCard).join('')||'<section class="empty">没有匹配结果。<button class="link" id="clear">清空筛选</button></section>';
   $('#total').textContent=result.length;
   all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter==group));
@@ -344,24 +348,29 @@ const partners=[
 ];
 function partnerHub(){
  const openers=new Map();
- const origin=p=>local?'http://'+p.slug+'.localhost:8190':location.origin;
- main.innerHTML=title('PARTNER NETWORK','合作站体验',local?'两个不同主机名，共用一个广告中心。请保留本页，分别打开两个站点。':'公开版演示两个合作频道。本机 IDEA 版使用两个不同的主机名。')+
+ const origin=p=>official?'https://'+p.slug+'.xn--4rr70v.site':linked?(p.slug==='time'?'http://time.localhost:8290':'http://trip.localhost:8291'):local?'http://'+p.slug+'.localhost:8190':location.origin;
+ const hint=official?'打开站点后请保留本页。阅读兴趣仅在你同意后参与跨站推荐。':linked?'双服务器演示 · A 提供广告中心和时计研究所，B 提供山野周刊。请保留此窗口。':
+   local?'两个不同主机名，共用一个广告中心。请保留本页，分别打开两个站点。':'打开一个频道，阅读文章后再到另一个频道查看推荐。';
+ main.innerHTML=title('PARTNER NETWORK','合作站体验',hint)+
  `<div class="steps"><b>${profile.enabled?'已开启个性化':'当前按页面主题推荐'}</b>
  <span>${profile.enabled?'在时计研究所读两篇文章，再去山野周刊查看广告。':'同意记录后，从一个站点阅读的兴趣可以影响另一个站点。'}</span>
  <button data-prefs class="btn">兴趣设置</button></div><div class="panels">${partners.map(p=>`<article class="panel partner">
- <img src="${p.slug==='time'?'studio/watch-cover.webp':'assets/hero.jpg'}" alt=""><small>${local?new URL(origin(p)).host:p.topic}</small><h2>${p.name}</h2>
+ <img src="${p.slug==='time'?'studio/watch-cover.webp':'assets/hero.jpg'}" alt=""><small>${linked?(p.slug==='time'?'服务器 A · ':'服务器 B · '):''}${official?p.slug+'.广告.site':local||linked?new URL(origin(p)).host:p.topic}</small><h2>${p.name}</h2>
  <button class="btn primary" data-partner="${p.slug}">打开站点 ${ico('arrow-up-right')}</button></article>`).join('')}</div>
  <section class="panel feed"><h3>本次协作记录</h3><ol id="feed"><li>等待打开合作站…</li></ol></section>`;
  const log=str=>{const li=document.createElement('li');li.textContent=new Date().toLocaleTimeString()+'　'+str;$('#feed').prepend(li)};
  all('[data-partner]').forEach(b=>b.onclick=()=>{
   const p=partners.find(x=>x.slug===b.dataset.partner);
-  const w=window.open(origin(p)+location.pathname.replace(/partners\.html$/,'')+'partner.html?channel='+p.slug,'_blank');
+  const w=window.open(official?origin(p)+'/':origin(p)+location.pathname.replace(/partners\.html$/,'')+'partner.html?channel='+p.slug,'_blank');
   if(!w){toast('请允许打开合作站窗口');return}
-    const rec={p,w};openers.set(w,rec);
+  for(const key of openers.keys())if(key.closed)openers.delete(key);
+  const rec={p,w};openers.set(w,rec);
+  if(linked||official)rec.waiting=setTimeout(()=>log(p.name+' · 未收到连接确认，请重新打开合作站。'),9000);
  });
  window.addEventListener('message',async e=>{
   const rec=openers.get(e.source);
   if(!rec||e.origin!==origin(rec.p)||e.data?.service!=='roam')return;
+  if(rec.waiting){clearTimeout(rec.waiting);rec.waiting=null;log(rec.p.name+' · 已连接 '+e.origin)}
   const {p,w}=rec,siteId=p.id;
   const send=payload=>w.postMessage({service:'roam',...payload},origin(p));
   const note=text=>log(p.name+' · '+text);
