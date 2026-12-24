@@ -19,6 +19,7 @@ import school.ad.data.AdDao;
 import school.ad.data.Catalog;
 import school.ad.model.Ad;
 import school.ad.model.Campaign;
+import school.ad.model.DemoWallet;
 import school.ad.model.RecommendationService;
 
 /** Controller 层：接收 HTTP 请求，调用 Model 与 Data，然后返回 JSON。 */
@@ -29,6 +30,16 @@ public final class ApiServlet extends HttpServlet {
     private Catalog catalog;
     private AdDao dao;
     private RecommendationService recommendations;
+
+    private DemoWallet wallet(HttpServletRequest request) {
+        var session=request.getSession();
+        synchronized (session) {
+            if (session.getAttribute("roam.wallet") instanceof DemoWallet w) return w;
+            DemoWallet w = new DemoWallet();
+            session.setAttribute("roam.wallet",w);
+            return w;
+        }
+    }
 
     @Override public void init() throws ServletException {
         try { catalog=new Catalog(); dao=new AdDao(); recommendations=new RecommendationService(catalog,dao); }
@@ -57,6 +68,9 @@ public final class ApiServlet extends HttpServlet {
             if (path.equals("/profile")) {
                 json(res,200,recommendations.profile(visitor(req))); return;
             }
+            if (path.equals("/demo-wallet")) {
+                json(res,200,Map.of("balance",wallet(req).balance())); return;
+            }
             if (path.equals("/recommend")) {
                 String siteId = req.getParameter("siteId");
                 var site=catalog.site(siteId);
@@ -68,6 +82,12 @@ public final class ApiServlet extends HttpServlet {
                     empty.addProperty("personalized",false);
                     empty.addProperty("reason",result.reason());
                     json(res,200,empty);
+                } else if ("1".equals(req.getParameter("classroom")) &&
+                        !result.ad().id().startsWith(Campaign.PREFIX)) {
+                    DemoWallet w=wallet(req);
+                    json(res,200,Map.of("ad",result.ad(),"personalized",result.personalized(),
+                            "reason",result.reason(),"eventId",w.issue(siteId,result.ad().id()),
+                            "balance",w.balance()));
                 } else json(res,200,result);
                 return;
             }
@@ -94,6 +114,13 @@ public final class ApiServlet extends HttpServlet {
         JsonObject body = parse(req,res);
         if (body == null) return;
         try {
+            if (path.equals("/demo-wallet")) {
+                if (!"reset".equals(field(body,"action"))) { error(res,400,"未知操作"); return; }
+                var session=req.getSession();
+                DemoWallet w=new DemoWallet();
+                synchronized (session) { session.setAttribute("roam.wallet",w); }
+                json(res,200,Map.of("balance",w.balance())); return;
+            }
             if (path.equals("/session")) {
                 String role = field(body,"role");
                 if (ConsoleSession.readOnly(req)) { error(res,403,"当前后台为只读模式"); return; }
@@ -162,6 +189,19 @@ public final class ApiServlet extends HttpServlet {
                 String eventId = body.has("eventId") ? field(body,"eventId") : null;
                 if (eventId != null && !eventId.matches("[a-zA-Z0-9_-]{1,128}")) { error(res,400,"展示编号格式无效"); return; }
                 if (eventId == null && ad.startsWith(Campaign.PREFIX)) { error(res,400,"投放计划需要展示编号"); return; }
+                if (path.equals("/clicks") && "1".equals(field(body,"classroom"))) {
+                    DemoWallet w=wallet(req);
+                    synchronized (w) {
+                        boolean valid=w.matches(eventId,site,ad);
+                        if (valid && w.balance()>0) {
+                            dao.count(site,ad,true,eventId);
+                            json(res,200,Map.of("charged",true,"balance",w.spend(eventId)));
+                        } else {
+                            json(res,200,Map.of("charged",false,"balance",w.balance()));
+                        }
+                    }
+                    return;
+                }
                 if (!dao.count(site,ad,path.equals("/clicks"),eventId)) {
                     error(res,409,"该广告已停止投放"); return;
                 }

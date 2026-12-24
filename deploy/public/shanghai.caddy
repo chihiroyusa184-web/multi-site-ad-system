@@ -1,0 +1,10 @@
+www.xn--fhqu4y0g6tq9c015c.com {
+    root * /srv/roam-journal
+    encode gzip
+    header {
+        Referrer-Policy "no-referrer"
+        X-Content-Type-Options "nosniff"
+        Content-Security-Policy "frame-ancestors https://xn--4rr70v.site; default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'"
+    }
+    file_server
+}

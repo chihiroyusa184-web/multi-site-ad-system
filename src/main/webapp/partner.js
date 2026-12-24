@@ -2,7 +2,10 @@
 const linkedTime=location.origin==='http://time.localhost:8290';
 const linkedTrip=location.origin==='http://trip.localhost:8291';
 const publicTime=location.origin==='https://time.xn--4rr70v.site';
-const publicTrip=location.origin==='https://trip.xn--4rr70v.site';
+const shanghai=location.origin==='https://www.xn--fhqu4y0g6tq9c015c.com';
+const publicTrip=shanghai||location.origin==='https://trip.xn--4rr70v.site';
+const embedded=window.parent!==window;
+const hostWindow=embedded?window.parent:window.opener;
 const official=publicTime||publicTrip;
 const time=publicTime||linkedTime||(!publicTrip&&!linkedTrip&&new URLSearchParams(location.search).get('channel')==='time');
 const local=['trip.localhost','time.localhost'].includes(location.hostname);
@@ -11,7 +14,7 @@ const origins=official?['https://xn--4rr70v.site']:linkedTime||linkedTrip?['http
 let center=origins[0],timer,observer,stamp;
 const $=q=>document.querySelector(q);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tell=(type,extra={})=>window.opener?.postMessage({service:'roam',type,...extra},center);
+const tell=(type,extra={})=>hostWindow?.postMessage({service:'roam',type,...extra},center);
 const notice=t=>{$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('on'),2400)};
 async function render(){
  const response=await fetch(official?'site.json':'api/sites/'+(time?'watch-1':'travel-2'));
@@ -37,17 +40,26 @@ async function render(){
   $('#refresh').textContent='前往跨站体验 ↗';
   $('#refresh').onclick=()=>location.assign(center+'/ad-v1/partners.html');
  };
- $('#switch').onclick=()=>{if(confirmed&&window.opener&&!window.opener.closed)window.opener.focus();else location.href=center+'/ad-v1/partners.html'};
- const connect=()=>{if(!window.opener||window.opener.closed){direct();return}
- origins.forEach(o=>window.opener.postMessage({service:'roam',type:'ready'},o))};
+ if(embedded) {
+  $('#switch').textContent=time?'去山野周刊 →':'去时计研究所 →';
+  $('#switch').onclick=()=>tell('switch');
+ } else $('#switch').onclick=()=>{if(confirmed&&hostWindow&&!hostWindow.closed)hostWindow.focus();else location.href=center+'/ad-v1/partners.html'};
+ const connect=()=>{if(!hostWindow||hostWindow.closed){direct();return}
+ origins.forEach(o=>hostWindow.postMessage({service:'roam',type:'ready',siteId:site.id},o))};
  $('#refresh').onclick=connect;
- document.querySelectorAll('details').forEach((d,i)=>d.ontoggle=()=>{if(d.open&&confirmed)tell('read',{articleId:site.articles[i].id})});
+ let agreed=false;
+ document.querySelectorAll('details').forEach((d,i)=>d.ontoggle=()=>{
+  if(!d.open||!confirmed)return;
+  if(agreed)tell('read',{articleId:site.articles[i].id});
+  else notice('未开启个性化，本次阅读未记录');
+ });
  window.onmessage=e=>{
-  if(!window.opener||e.source!==window.opener||!origins.includes(e.origin)||e.data?.service!=='roam')return;
+  if(!hostWindow||e.source!==hostWindow||!origins.includes(e.origin)||e.data?.service!=='roam')return;
   center=e.origin;confirmed=true;
   $('#refresh').textContent='更新推荐 ↻';$('#refresh').onclick=connect;
   const {ad,notice:msg,eventId,enabled,personalized}=e.data;
   if(msg){notice(msg);return}
+  agreed=!!enabled;
   observer?.disconnect();stamp=eventId;
   $('#state').textContent=enabled?'合作已连接 · 已同意个性化推荐':'合作已连接 · 仅根据站点主题推荐';
   if(!ad){$('#slot').textContent='暂无广告';return}
@@ -60,8 +72,9 @@ async function render(){
   observer=new IntersectionObserver(([r],obs)=>{if(r.intersectionRatio>=.5&&stamp===eventId){tell('impressions',{eventId});obs.disconnect()}},{threshold:.5});
   observer.observe($('#slot'));
  };
- window.addEventListener('focus',()=>{if(confirmed)connect()});
+ window.addEventListener('focus',()=>{if(confirmed&&!embedded)connect()});
+ if(embedded)new ResizeObserver(()=>tell('height',{height:Math.ceil($('#main').getBoundingClientRect().height)+8})).observe($('#main'));
  connect();
- if(window.opener)setTimeout(()=>{if(!confirmed)direct()},4500);
+ if(hostWindow&&!embedded)setTimeout(()=>{if(!confirmed)direct()},4500);
 }
 render().catch(e=>{if(!$('#main').children.length)$('#main').textContent=e.message});

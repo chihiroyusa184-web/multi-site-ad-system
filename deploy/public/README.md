@@ -1,4 +1,25 @@
-# 漫游官网与两个合作站
+# 漫游 2.2 香港主站与上海内容站
+
+香港的 Tomcat 单独运行官网、两组文章、推荐服务、统计与课堂余额。上海只发布山野周刊静态页。上海下线时不影响香港的进程、数据和域名。
+
+| 位置 | 作用 |
+|---|---|
+| [香港主站](https://xn--4rr70v.site/ad-v1/partners.html) | 打开合作站，时计研究所由香港提供，山野周刊优先加载上海页面 |
+| [香港独立演示](https://xn--4rr70v.site/ad-v1/partners.html?mode=hk) | 两份内容都取自香港，不向上海发请求 |
+| [上海山野周刊](https://www.xn--fhqu4y0g6tq9c015c.com/) | 只提供文章与展示素材，单独打开时不向广告中心发送阅读事件 |
+
+主站通过 iframe 嵌入文章。父子窗口通过 postMessage 通信，核对来源和窗口。未授权时不发送阅读事件。4.5 秒内未收到上海站的就绪消息，页面替换为香港副本。读者主动选择“仅用香港”也可立即切换。课堂预算由香港 Session 维护，内置广告对同一展示只结算一次，不和后台的广告计划混算。
+
+## 2.2 部署与验证
+
+1. 从仓库构建时直接用 Maven 打包整个应用。香港使用 2.2 的 WAR 和 roam.service。保留既有数据目录，网站入口只需配置广告.site。旧的 time 和 trip 子域名不再是依赖。
+2. 如需更新本次特定的 2.1 安装，可以使用 update22.py 生成增量包。保留原 2.1 WAR 在 target/ad-v1.war，先将更改后的 Java 类按包名编译到 target/roam22/classes，再运行 python deploy/public/update22.py。对其他基础版本应重新构建完整 WAR。增量包只修改广告 WAR，先校验旧版摘要并保存备份，启动检查失败时还原，不修改其他服务和数据库。
+3. 上海站可单独发布。运行 python deploy/public/shanghai.py 对照香港公开文章，解压输出的 shanghai.tar.gz，将 journal 目录作为 /srv/roam-journal，导入 shanghai.caddy。先备份、验证主配置再重新加载 Caddy。无需在上海启动数据库或 Java。
+4. 测试用 node tests/network22.cjs http://127.0.0.1:18832。该地址应为测试 Tomcat，按需指定 PLAYWRIGHT_CORE 和 CHROME_PATH。默认执行独立模式、阻断上海、连接上海三种场景。将地址改为 public 会在官网产生模拟统计，使用独立浏览器会话，结束时关闭个性化。
+
+## 2.1 历史流程
+
+以下内容仅供重建旧版环境时参考。2.2 不需要为上海内容站迁移香港域名。
 
 部署目标为已配置 Caddy 的 Ubuntu，JRE 17 或更新版本。合作站分别拥有独立的 HTTPS 地址。两台服务器分工如下。
 

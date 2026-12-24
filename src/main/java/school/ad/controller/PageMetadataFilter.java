@@ -34,8 +34,8 @@ public final class PageMetadataFilter extends HttpFilter {
         }
         directory("index.html","漫游 ROAM · 探索生活服务与主题站",siteLinks.toString());
         directory("ads.html","广告图鉴",adLinks.toString());
-        directory("partners.html","漫游合作站",link("https://time.xn--4rr70v.site/","时计研究所")
-                +link("https://trip.xn--4rr70v.site/","山野周刊"));
+        directory("partners.html","漫游合作站",link("partner.html?channel=time","时计研究所")
+                +link("partner.html?channel=trip","山野周刊"));
         // 站点地图只取审核过的公开目录，不包含访客数据、工作台或临时投放。
         sitemap = pages.keySet().stream()
                 .map(key -> key.equals("/index.html") ? "" : key.substring(1))

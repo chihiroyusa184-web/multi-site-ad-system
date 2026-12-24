@@ -347,6 +347,9 @@ const partners=[
  {slug:'trip',id:'travel-2',name:'山野周刊',topic:'旅行'}
 ];
 function partnerHub(){
+ if(official || (local && params.has('network'))) {
+  return import('./network.js?v=2.2').then(({start})=>start({main,api,profile,partners,esc,ico}));
+ }
  const openers=new Map();
  const origin=p=>official?'https://'+p.slug+'.xn--4rr70v.site':linked?(p.slug==='time'?'http://time.localhost:8290':'http://trip.localhost:8291'):local?'http://'+p.slug+'.localhost:8190':location.origin;
  const hint=official?'打开站点后请保留本页。阅读兴趣仅在你同意后参与跨站推荐。':linked?'双服务器演示 · A 提供广告中心和时计研究所，B 提供山野周刊。请保留此窗口。':

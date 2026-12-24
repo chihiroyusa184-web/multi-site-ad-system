@@ -1,25 +1,25 @@
 # 漫游 ROAM · 多站点广告推荐与投放
 
-Java Web 期末项目 v2.1.0。用广告商提交、管理员审核、读者浏览、投放计费串起一次完整演示。见 [期末演示说明](期末演示.md)。
+Java Web 期末项目 v2.2。香港主站独立提供完整推荐和课堂演示，上海可选接入。见 [期末演示说明](期末演示.md)。
 
-计划使用的官网入口　[发现页](https://xn--4rr70v.site/ad-v1/) · [互动腕表](https://xn--4rr70v.site/ad-v1/ad.html?id=ad-watch) · [投放看板](https://xn--4rr70v.site/ad-v1/stats.html)
+官网入口　[发现页](https://xn--4rr70v.site/ad-v1/) · [合作站](https://xn--4rr70v.site/ad-v1/partners.html) · [仅用香港](https://xn--4rr70v.site/ad-v1/partners.html?mode=hk) · [上海山野周刊](https://www.xn--fhqu4y0g6tq9c015c.com/)
 
 ![漫游首页](docs/discovery.jpg)
 
 ## 演示范围
 
 - 47 个主题站，141 篇短文，35 类共 70 个示例广告。每条广告有独立详情地址。内容和素材由 src/main/resources/catalog.json 提供，广告商创建的计划另存 SQLite。
-- 合作站入口在本机打开两个不同来源的内容窗口，time.localhost 和 trip.localhost 由同一个 Tomcat 托管。官网配置为 time.广告.site 和 trip.广告.site 两个合作站。推荐由中心处理，合作站不接收 Cookie 值或个人阅读历史。
+- 官网的时计研究所由香港提供，山野周刊优先从上海加载。4.5 秒未收到有效连接消息，自动改用香港副本。勾选“仅用香港”可完全跳过上海。双方用 postMessage 核对窗口、来源和站点。上海不接收香港的 Cookie 或阅读历史。IDEA 本地保留双窗口演示。
 - 默认仅做页面主题推荐。访客同意后，最近 30 天内最多 20 篇不同文章参与打分。每往后一个位置分数乘 0.85，每过一周减半。重复阅读只更新顺序。收藏保存在浏览器本地。撤回后删除个人记录和隐藏偏好，匿名统计保留。
-- 每个有效投放点击模拟扣 1 元。一次展示最多扣一次，扣至零自动停止。只有已审核的广告计划参与扣费。这里采用事件去重，不提供真实广告反作弊、商业结算或第三方联盟接入。演示版各有一个广告商和管理员角色，尚未支持多商户隔离。
+- 合作站的内置素材使用独立的课堂余额，每个 Session 初始 20 元，点击一次扣 1 元，同次展示不重复扣费，余额可重置。已审核的投放计划继续使用 SQLite 中自己的预算与账单。没有真实付款。
 
 ## 四层结构
 
 | 分层 | 对应位置 |
 |---|---|
-| View | src/main/webapp 下的 HTML、CSS、app.js、partner.js 和 studio |
+| View | src/main/webapp 下的 HTML、CSS、app.js、network.js、partner.js 和 studio |
 | Controller | controller 下的 ApiServlet、ConsoleSession、OperationLogFilter 和 PageMetadataFilter |
-| Model | model 下的 RecommendationService、Campaign、Site 和 Ad |
+| Model | model 下的 RecommendationService、DemoWallet、Campaign、Site 和 Ad |
 | Data | data 下的 AdDao、CampaignDao 和 Catalog |
 
 ## 构建与环境

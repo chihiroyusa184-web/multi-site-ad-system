@@ -17,8 +17,9 @@ async function check(){
      const result=await route.fetch({url:target+u.pathname+u.search,headers:{...req.headers(),host:domain},maxRedirects:0});
      return route.fulfill({response:result});
    }
-   const slug=host.split('.')[0];
-   if(!['time','trip'].includes(slug)||host!==slug+'.'+domain) return route.abort();
+   const sh=host==='www.xn--fhqu4y0g6tq9c015c.com';
+   const slug=sh?'trip':host.split('.')[0];
+   if(!sh&&(!['time','trip'].includes(slug)||host!==slug+'.'+domain)) return route.abort();
    const file=path.join(dir,'public',/^(assets|studio)\//.test(name)?'shared':slug,name);
    if(!fs.existsSync(file)){failures.push(name);return route.fulfill({status:404,body:''})}
    return route.fulfill({path:file});
@@ -32,17 +33,15 @@ async function check(){
  console.log('Unified search OK');
  await p.goto(root+'/ad-v1/partners.html');
  async function partner(slug) {
-   const next=p.waitForEvent('popup');
    await p.locator('[data-partner="'+slug+'"]').click();
-   const win=await next;
-   assert.equal(new URL(win.url()).hostname,slug+'.'+domain);
+   const win=p.frameLocator('#reader iframe');
    await win.locator('.slot-link').waitFor();
+   assert.equal(new URL(p.frames()[1].url()).hostname,slug==='trip'?'www.xn--fhqu4y0g6tq9c015c.com':domain);
    return win;
  }
  const normal=await partner('time');
  await normal.locator('summary').first().click();
  await normal.getByText('未开启个性化，本次阅读未记录').waitFor();
- await normal.close();
  await p.click('.prefs');await p.click('[data-consent=enable]');await p.waitForSelector('.state.on');
  let time=await partner('time');
  for(let i=0;i<2;i++){
@@ -52,8 +51,7 @@ async function check(){
  const trip=await partner('trip');
  await trip.locator('.slot-top').filter({hasText:'手表'}).waitFor();
  console.log('Opt-in, time -> trip and out-of-domain cookie isolation OK');
- assert.equal((await context.cookies('https://trip.'+domain)).length,0);
- await trip.close();await time.close();
+ assert.equal((await context.cookies('https://www.xn--fhqu4y0g6tq9c015c.com')).length,0);
  await p.click('.prefs');await p.click('[data-consent=disable]');await p.waitForSelector('.state:not(.on)',{state:'attached'});
  for(const slug of ['time','trip']){
    const q=await context.newPage();
