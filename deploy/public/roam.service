@@ -13,7 +13,8 @@ LogsDirectory=roam-public
 UMask=0077
 WorkingDirectory=/opt/roam-public/tomcat
 EnvironmentFile=-/etc/roam-public.env
-ExecStart=/usr/bin/java -Xms48m -Xmx224m -Dfile.encoding=UTF-8 -Dadv1.data=/var/lib/roam-public -Dcatalina.base=/opt/roam-public/tomcat -Dcatalina.home=/opt/roam-public/tomcat -Djava.io.tmpdir=/run/roam-public -cp bin/bootstrap.jar:bin/tomcat-juli.jar org.apache.catalina.startup.Bootstrap start
+# SQLite JDBC must load a native library. /run can be mounted noexec.
+ExecStart=/usr/bin/java -Xms48m -Xmx224m -Dfile.encoding=UTF-8 -Dadv1.data=/var/lib/roam-public -Dorg.sqlite.tmpdir=/var/lib/roam-public -Dcatalina.base=/opt/roam-public/tomcat -Dcatalina.home=/opt/roam-public/tomcat -Djava.io.tmpdir=/run/roam-public -cp bin/bootstrap.jar:bin/tomcat-juli.jar org.apache.catalina.startup.Bootstrap start
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=yes

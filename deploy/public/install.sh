@@ -37,7 +37,14 @@ if [[ $1 == prepare ]]; then
         fi
         sleep 1
     done
-    fail '应用未就绪。原网关未改动，请查看 journalctl -u roam-public -n 40'
+    echo '广告服务启动检查未通过。以下为本次启动的首批异常，原网关未改动。' >&2
+    invocation=$(systemctl show -p InvocationID --value roam-public)
+    if [[ -n $invocation ]]; then
+        journalctl -u roam-public "_SYSTEMD_INVOCATION_ID=$invocation" --no-pager -o cat |
+            grep -Ei 'caused by|exception|error|failed|denied|not found|严重|异常|失败' |
+            sed -n '1,20p' >&2 || true
+    fi
+    fail '请检查广告服务日志和本机 18090 端口的 /ad-v1/api/console 与 /ad-v1/sitemap.xml。'
 fi
 [[ $1 == publish && $# == 6 ]] || fail '用法：install.sh prepare 或 install.sh publish Caddy程序 Caddyfile 网关服务名 本机公网IPv4 原网站主机名'
 caddy=$2
