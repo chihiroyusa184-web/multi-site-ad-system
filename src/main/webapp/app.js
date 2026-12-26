@@ -159,7 +159,7 @@ function startHero(){
 function home(){
  main.innerHTML=`<section class="hero"><article id="feature"></article><aside id="slot" aria-label="推荐广告"></aside></section>
  <section id="library"></section><section class="banner"><div><small>CONNECTED SITES</small><h2>去另一家网站，看看推荐会怎样变。</h2></div>${linkButton('partners.html','体验跨站推荐')}</section>`;
- startHero();library();slot('home');
+ startHero();library();slot('home').then(scheduleCampusPopup);
 }
 function impressionEvent(siteId,adId){return {siteId,adId,eventId:crypto.randomUUID()}}
 function destinationURL(ad){
@@ -171,20 +171,55 @@ function destinationURL(ad){
  return '';
 }
 const externalAttrs=url=>`href="${esc(url)}" target="_blank" rel="noopener noreferrer sponsored"`;
-function campusSpot(currentId){
- const ad=ads.find(a=>a.id==='ad-campus-care');
+// 首页自动展示一次，详情页允许手动预览。预览不参与曝光和点击统计。
+function showCampusPopup(ad,preview=false){
  const url=destinationURL(ad);
- if(!url||profile.hidden.includes(ad.id)||currentId===ad.id){
-  $('#campus-spot')?.remove();return;
- }
- if($('#campus-spot'))return;
- $('.hero').insertAdjacentHTML('afterend',`<a id="campus-spot" ${externalAttrs(url)}>
-  ${cover(ad,false)}
-  <div><span class="campus-label">广告</span> <b>${esc(ad.productName)}</b>
-  <h2>${esc(ad.title)}</h2><p>从报修到接单，体验校园维修流程。<span>课程模拟</span></p></div>
-  <span class="campus-visit">前往修好 ${ico('arrow-up-right')}</span>
- </a>`);
- observeAd($('#campus-spot'),$('#campus-spot'),impressionEvent('home',ad.id));
+ if(!url||$('dialog[open]'))return;
+ const popup=document.createElement('dialog');
+ popup.id='campus-spot';
+ popup.setAttribute('aria-labelledby','campus-title');
+ popup.innerHTML=`
+  <div class="campus-art">${cover(ad,false)}
+   <span>${preview?'广告预览':'广告'}</span>
+   <button class="round close" aria-label="关闭广告" autofocus>${ico('x')}</button>
+  </div>
+  <div class="campus-body">
+   <strong>${esc(ad.productName)}</strong>
+   <h2 id="campus-title">校园设施坏了，找谁修？</h2>
+   <p>教室灯不亮，水龙头漏水？试试在线报修，看看后勤怎么接单。</p>
+   <div class="campus-actions">
+    <button class="btn" data-skip>暂不查看</button>
+    <a class="btn primary" ${externalAttrs(url)}>前往修好 ${ico('arrow-up-right')}</a>
+   </div>
+   <small>课程模拟 · 将打开 www.cqhisbigsb.cn</small>
+  </div>`;
+ document.body.append(popup);
+ const link=$('a',popup);
+ const close=()=>popup.close();
+ $('.close',popup).onclick=close;
+ $('[data-skip]',popup).onclick=close;
+ popup.onclick=e=>{if(e.target===popup)close()};
+ let view;
+ popup.onclose=()=>{view?.disconnect();popup.remove()};
+ popup.showModal();
+ if(!preview)view=observeAd(popup,link,impressionEvent('home',ad.id));
+ link.addEventListener('click',close);
+}
+function scheduleCampusPopup(){
+ const ad=ads.find(a=>a.id==='ad-campus-care');
+ if(!destinationURL(ad)||profile.hidden.includes(ad.id))return;
+ const key='roam.popup.'+ad.id;
+ const timer=setTimeout(()=>{
+  // 不打断正在搜索、调整偏好或已切到其他标签页的访客。
+  if(document.hidden||$('dialog[open]')||$('#search').value||document.activeElement?.matches('input,textarea,select'))return;
+  if($('#slot').dataset.adId===ad.id)return;
+  try{
+   if(sessionStorage.getItem(key))return;
+   sessionStorage.setItem(key,'shown');
+  }catch{return}
+  showCampusPopup(ad);
+ },4000);
+ window.addEventListener('pagehide',()=>clearTimeout(timer),{once:true});
 }
 function observeAd(box,link,event){
  const report=path=>api(path,event).catch(()=>toast('统计暂时不可用'));
@@ -203,7 +238,7 @@ async function slot(siteId,exclude=''){
  try{
  const {ad,reason,personalized}=await api('recommend?'+new URLSearchParams({siteId,exclude}));
  if(tick!==serial)return;
- if(page==='index')campusSpot(ad?.id);
+ box.dataset.adId=ad?.id||'';
  if(!ad){box.innerHTML=`<div class="empty">暂无推荐。<button class="link" data-prefs>调整偏好</button></div>`;return}
  const event=impressionEvent(siteId,ad.id),is3d=ad.id==='ad-watch';
  const url=destinationURL(ad);
@@ -276,8 +311,9 @@ async function adPage(){
  <div class="product ${watch?'studio':''}" id="product">${cover(ad,false)}</div>
  <div class="detail-copy"><small>推广展示 &nbsp; / &nbsp; ${esc(ad.category)}${watch?' &nbsp; / &nbsp; 3D':''}</small>
  <h1>${esc(ad.productName)}</h1><h3>${esc(ad.title)}</h3><p>${esc(ad.description)}</p>
- <div class="row">${destination||linkButton(siteURL(match.id),'探索'+ad.category+'主题站')}${bookmark(ad.id)}</div>
+ <div class="row">${destination||linkButton(siteURL(match.id),'探索'+ad.category+'主题站')}${ad.id==='ad-campus-care'&&url?'<button class="btn" id="preview-campus">预览弹窗</button>':''}${bookmark(ad.id)}</div>
  <p class="muted">${destination?'将在新标签页打开 '+esc(new URL(url).hostname):'课程模拟广告，不提供真实交易。'}</p></div></section>${section('你可能还喜欢',selectOthers(ads,ad))}`;
+ if($('#preview-campus'))$('#preview-campus').onclick=()=>showCampusPopup(ad,true);
  if(watch)try{
    const {mountWatch}=await import('./studio/watch.js');mountWatch($('#product'));
  }catch{ $('#product').innerHTML=cover(ad,false);toast('当前设备使用静态预览') }

@@ -37,7 +37,7 @@ def ready():
                     return r.read()
             if (b"network.css" in get("partners.html") and
                 json.loads(get("api/ads/ad-campus-care"))["landingUrl"] == "https://www.cqhisbigsb.cn/" and
-                b"campus-spot" in get("app.js") and b"<svg" in get("assets/campus-care.svg") and
+                b"scheduleCampusPopup" in get("app.js") and b"<svg" in get("assets/campus-care.svg") and
                 b"SHANGHAI" in get("network.js") and
                 json.loads(get("api/demo-wallet"))["balance"] == 20 and
                 json.loads(get("api/console"))["demo"] is False and
@@ -60,7 +60,7 @@ def install():
     with zipfile.ZipFile(WAR) as w:
         if all(name in w.namelist() and w.read(name)==value for name,value in data.items()):
             check(ready(),"已安装，服务检查未通过")
-            print("已是 2.3，检查通过")
+            print("已是 2.4，检查通过")
             return
     check(shutil.disk_usage(WAR.parent).free > 130*1024*1024, "磁盘空间不足")
     with tempfile.TemporaryDirectory(dir=WAR.parent) as td:
@@ -81,18 +81,18 @@ def install():
             subprocess.run(["systemctl","restart",SERVICE],check=True,timeout=90)
             print("已还原 2.1")
             raise
-    print("ROAM 2.3 已更新，校园广告与香港独立模式已就绪。")
+    print("ROAM 2.4 已更新，校园广告与香港独立模式已就绪。")
 
 def build():
     root=Path(__file__).resolve().parents[2]
-    work=root/"target/roam23"
+    work=root/"target/roam24"
     work.mkdir(parents=True,exist_ok=True)
     source=Path(sys.argv[1])
     with zipfile.ZipFile(root/"target/ad-v1.war") as compiled:
         data={name:compiled.read(name) for name in [*FILES,*("WEB-INF/classes/school/ad/"+n+".class" for n in JAVA)]}
-    check(b"ad-campus-care" in data["WEB-INF/classes/catalog.json"], "请先构建 2.3 WAR")
+    check(b"ad-campus-care" in data["WEB-INF/classes/catalog.json"], "请先构建 2.4 WAR")
     assemble(source,work/"ad-v1.war",data)
-    path=work/"roam23.pyz"
+    path=work/"roam24.pyz"
     with zipfile.ZipFile(path,"w",zipfile.ZIP_DEFLATED) as package:
         package.write(__file__,"__main__.py")
         for name,contents in data.items():
@@ -100,7 +100,7 @@ def build():
     print(path, path.stat().st_size, digest(path))
 
 if __name__=="__main__":
-    if __file__.endswith("update23.py"):
+    if __file__.endswith("update24.py"):
         build()
     else:
         install()
