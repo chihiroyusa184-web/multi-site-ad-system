@@ -107,7 +107,9 @@ export async function start({main,api,profile,partners,esc,ico}){
      const ad=result.ad;
      if(Number.isInteger(result.balance))setBalance(result.balance);
      r.event=ad?{siteId,adId:ad.id,eventId:result.eventId||crypto.randomUUID(),...(result.eventId?{classroom:'1'}:{})}:null;
-     send({ad:ad?{id:ad.id,productName:ad.productName,category:ad.category,image:ad.image}:null,
+     // 上海静态站只有原有素材，使用当地已有的水电维修配图。
+     const artwork=r.remote&&ad?.id==='ad-campus-care'?'plumbing.jpg':ad?.image;
+     send({ad:ad?{id:ad.id,productName:ad.productName,category:ad.category,image:artwork}:null,
        enabled,personalized:result.personalized,eventId:r.event?.eventId});
      log(r.p.name+' · '+(result.personalized?'兴趣推荐':'主题推荐')+' · '+(ad?.category||'暂无广告'));
    });

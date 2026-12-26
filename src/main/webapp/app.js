@@ -114,7 +114,7 @@ function library(isAd=false){
  let group=filters[Number(params.get('group'))]?Number(params.get('group')):0,limit=12;
  const order=['coffee-2','camera-2','shoes-1','books-2','travel-1','housekeeping-1','audio-1','tutoring-1','watch-1','cooking-1','outdoor-1','pets-1'];
  const score=x=>order.includes(x.id)?order.indexOf(x.id):99;
- const items=isAd?source:[...source].sort((a,b)=>score(a)-score(b));
+ const items=isAd?[...source].sort((a,b)=>Number(b.id==='ad-campus-care')-Number(a.id==='ad-campus-care')):[...source].sort((a,b)=>score(a)-score(b));
  function draw(){
   const key=input.value.trim().toLowerCase(), cats=filters[group][2];
   const pool=!isAd&&key ? items.concat(ads) : items;
@@ -162,6 +162,40 @@ function home(){
  startHero();library();slot('home');
 }
 function impressionEvent(siteId,adId){return {siteId,adId,eventId:crypto.randomUUID()}}
+function destinationURL(ad){
+ if(!ad?.landingUrl)return '';
+ try{
+  const u=new URL(ad.landingUrl);
+  if(u.protocol==='https:'&&!u.username&&!u.password)return u.href;
+ }catch{}
+ return '';
+}
+const externalAttrs=url=>`href="${esc(url)}" target="_blank" rel="noopener noreferrer sponsored"`;
+function campusSpot(currentId){
+ const ad=ads.find(a=>a.id==='ad-campus-care');
+ const url=destinationURL(ad);
+ if(!url||profile.hidden.includes(ad.id)||currentId===ad.id){
+  $('#campus-spot')?.remove();return;
+ }
+ if($('#campus-spot'))return;
+ $('.hero').insertAdjacentHTML('afterend',`<a id="campus-spot" ${externalAttrs(url)}>
+  ${cover(ad,false)}
+  <div><span class="campus-label">广告</span> <b>${esc(ad.productName)}</b>
+  <h2>${esc(ad.title)}</h2><p>从报修到接单，体验校园维修流程。<span>课程模拟</span></p></div>
+  <span class="campus-visit">前往修好 ${ico('arrow-up-right')}</span>
+ </a>`);
+ observeAd($('#campus-spot'),$('#campus-spot'),impressionEvent('home',ad.id));
+}
+function observeAd(box,link,event){
+ const report=path=>api(path,event).catch(()=>toast('统计暂时不可用'));
+ link.addEventListener('click',()=>report('clicks'));
+ link.addEventListener('auxclick',e=>{if(e.button===1)report('clicks')});
+ const view=new IntersectionObserver(([entry],obs)=>{
+  if(entry.intersectionRatio>=.5&&box.isConnected){obs.disconnect();report('impressions')}
+ },{threshold:.5});
+ view.observe(box);
+ return view;
+}
 let observer, serial=0;
 async function slot(siteId,exclude=''){
  const box=$('#slot'),tick=++serial;
@@ -169,20 +203,18 @@ async function slot(siteId,exclude=''){
  try{
  const {ad,reason,personalized}=await api('recommend?'+new URLSearchParams({siteId,exclude}));
  if(tick!==serial)return;
+ if(page==='index')campusSpot(ad?.id);
  if(!ad){box.innerHTML=`<div class="empty">暂无推荐。<button class="link" data-prefs>调整偏好</button></div>`;return}
  const event=impressionEvent(siteId,ad.id),is3d=ad.id==='ad-watch';
+ const url=destinationURL(ad);
  box.className='slot '+(is3d?'watch':'');
  box.innerHTML=`<div class="slot-top"><span>${ico('sparkles')} ${personalized?'为你推荐':'精选推荐'}<small>广告</small></span>
  <button id="swap" aria-label="换一条广告" title="换一条广告">${ico('swap')}换一换</button></div>
- <a class="slot-link" href="${adURL(ad.id)}"><div class="slot-pic">${cover(ad,false)}</div>
+ <a class="slot-link" ${url?externalAttrs(url):`href="${adURL(ad.id)}"`}><div class="slot-pic">${cover(ad,false)}</div>
  <div class="slot-foot"><div>${is3d?`<small>${ico('cube')} 3D 互动展示</small>`:html`<small>${ad.category}</small>`}
  <h2>${esc(ad.productName)}</h2></div><span class="round">${ico('arrow-up-right')}</span></div></a>
  <button id="reason">为什么推荐？</button>`;
- const report=path=>api(path,event).catch(()=>toast('统计暂时不可用'));
  $('#swap').onclick=()=>slot(siteId,ad.id);
- const countClick=()=>report('clicks');
- $('.slot-link').addEventListener('click',countClick);
- $('.slot-link').addEventListener('auxclick',e=>{if(e.button===1)countClick()});
  $('#reason').onclick=()=>{
   modal(`<small>AD PREFERENCES</small><h2>为什么推荐？</h2><p>${esc(reason)}。${siteId==='home'&&!personalized?'首页默认展示编辑精选广告。':''}</p>
   ${personalized?'<p>推荐依据最近 20 篇不同文章。越近的阅读分数越高，同一篇重复阅读不叠加。</p>':''}
@@ -190,8 +222,7 @@ async function slot(siteId,exclude=''){
   <button class="btn" id="hide">${profile.enabled?'不感兴趣':'换一条看看'}</button></div>`);
   $('#hide').onclick=async()=>{try{if(profile.enabled)await api('feedback',{adId:ad.id,action:'hide'});dialog.close();await slot(siteId,ad.id)}catch(e){toast(e.message)}};
  };
- observer=new IntersectionObserver(([entry],obs)=>{if(entry.intersectionRatio>=.5){obs.disconnect();if(tick===serial)report('impressions')}},{threshold:.5});
- observer.observe(box);
+ observer=observeAd(box,$('.slot-link',box),event);
  }catch(e){box.innerHTML=html`<p>${e.message}</p>`}
 }
 
@@ -239,17 +270,14 @@ function sitePage(){
 async function adPage(){
  const ad=ads.find(a=>a.id===params.get('id'));if(!ad)throw Error('这条广告暂不可用。');
  const match=sites.find(s=>s.category===ad.category);
- const watch=ad.id==='ad-watch';let destination='';
- if(ad.landingUrl){try{
- const url=new URL(ad.landingUrl);
- if(url.protocol==='https:'&&!url.username&&!url.password)destination=html`<a class="btn primary" target="_blank" rel="noopener noreferrer sponsored" href="${url.href}">前往${ad.provider||url.hostname} ↗</a>`;
- }catch{}}
+ const watch=ad.id==='ad-watch',url=destinationURL(ad);
+ const destination=url?`<a class="btn primary" ${externalAttrs(url)}>前往${esc(ad.provider||new URL(url).hostname)} ↗</a>`:'';
  main.innerHTML=crumbs('广告图鉴',ad.productName)+`<section class="detail">
  <div class="product ${watch?'studio':''}" id="product">${cover(ad,false)}</div>
  <div class="detail-copy"><small>推广展示 &nbsp; / &nbsp; ${esc(ad.category)}${watch?' &nbsp; / &nbsp; 3D':''}</small>
  <h1>${esc(ad.productName)}</h1><h3>${esc(ad.title)}</h3><p>${esc(ad.description)}</p>
  <div class="row">${destination||linkButton(siteURL(match.id),'探索'+ad.category+'主题站')}${bookmark(ad.id)}</div>
- <p class="muted">${destination?'点击后将前往商家网站。':'课程模拟广告，不提供真实交易。'}</p></div></section>${section('你可能还喜欢',selectOthers(ads,ad))}`;
+ <p class="muted">${destination?'将在新标签页打开 '+esc(new URL(url).hostname):'课程模拟广告，不提供真实交易。'}</p></div></section>${section('你可能还喜欢',selectOthers(ads,ad))}`;
  if(watch)try{
    const {mountWatch}=await import('./studio/watch.js');mountWatch($('#product'));
  }catch{ $('#product').innerHTML=cover(ad,false);toast('当前设备使用静态预览') }
@@ -348,7 +376,7 @@ const partners=[
 ];
 function partnerHub(){
  if(official || (local && params.has('network'))) {
-  return import('./network.js?v=2.2').then(({start})=>start({main,api,profile,partners,esc,ico}));
+  return import('./network.js?v=2.3').then(({start})=>start({main,api,profile,partners,esc,ico}));
  }
  const openers=new Map();
  const origin=p=>official?'https://'+p.slug+'.xn--4rr70v.site':linked?(p.slug==='time'?'http://time.localhost:8290':'http://trip.localhost:8291'):local?'http://'+p.slug+'.localhost:8190':location.origin;
@@ -392,7 +420,8 @@ function partnerHub(){
    const result=await api('recommend?siteId='+siteId);
    const ad=result.ad;
    rec.event=ad?impressionEvent(siteId,ad.id):null;
-   send({ad:ad?{id:ad.id,productName:ad.productName,image:ad.image,category:ad.category}:null,personalized:result.personalized,enabled:consent,eventId:rec.event?.eventId});
+   const artwork=linked&&ad?.id==='ad-campus-care'?'plumbing.jpg':ad?.image;
+   send({ad:ad?{id:ad.id,productName:ad.productName,image:artwork,category:ad.category}:null,personalized:result.personalized,enabled:consent,eventId:rec.event?.eventId});
    note((result.personalized?'兴趣推荐':'主题推荐')+' · '+(ad?.category||'暂无素材'));
   }catch(err){send({notice:err.message})}
  });

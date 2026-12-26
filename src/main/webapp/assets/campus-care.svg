@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" fill="none">
+ <title>校园钟楼前的工具箱</title>
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#88c9ff"/><stop offset="1" stop-color="#eaf8ff"/></linearGradient>
+  <linearGradient id="tool" x2=".8" y2=".6"><stop stop-color="white"/><stop offset="1" stop-color="#bee0fb"/></linearGradient>
+  <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ffac46"/><stop offset="1" stop-color="#fa662e"/></linearGradient>
+  <pattern id="win" width="38" height="58" patternUnits="userSpaceOnUse"><path fill="#609ddc" d="M6 4h23v38H6z"/><path fill="#d9edfb" d="M16 4h3v38h-3zM6 19h23v3H6z"/></pattern>
+  <g id="tree"><path d="M-39 9Q-53-27-20-45Q-13-93 17-64Q59-33 36 11Z" fill="#148887"/><path d="M0 32v-76M0-15l-16-14M0-7l19-20" stroke="#146075" stroke-width="6" stroke-linecap="round"/></g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h720v460H0z"/>
+ <circle fill="#fff1ba" cx="500" cy="111" r="61"/>
+ <path fill="#fff" opacity=".8" d="M-10 115q27-30 47-18a47 47 0 0 1 92-8q42-13 57 26Zm511 44q22-23 51-16a33 33 0 0 1 65-10q34-9 49 26Z"/>
+ <path d="M0 237h720v139H0z" fill="#fff5dc"/><path d="M0 237h720" stroke="#4382c9" stroke-width="18"/>
+ <path fill="url(#win)" d="M0 280h720v93H0z"/>
+ <path d="M114 353V133h112v220" fill="#fff5db"/><path fill="#3573bc" d="M97 143l73-57 73 57z"/><path stroke="#3573bc" stroke-width="6" d="M170 100V53"/><path fill="#ff8045" d="M173 51l44 12-44 12z"/>
+ <circle cx="170" cy="192" r="30" fill="#fff" stroke="#548fce" stroke-width="8"/><path d="M170 173v19l14 7" stroke="#204c8b" stroke-width="6" stroke-linecap="round"/>
+ <path d="M0 345q180-17 359 3t361-7v119H0" fill="#74d2ac"/>
+ <use href="#tree" x="48" y="337"/><use href="#tree" x="623" y="340"/><use href="#tree" x="696" y="333"/>
+ <ellipse cx="355" cy="383" rx="211" ry="20" fill="#127676" opacity=".32"/>
+ <path d="M238 283v-49q0-26 26-26h173q26 0 26 26v49" stroke="#163d88" stroke-width="23"/>
+ <g transform="rotate(-27 293 206)">
+  <rect x="271" y="117" width="44" height="193" rx="14" fill="#d6e7ff" stroke="#194a98" stroke-width="7"/>
+  <path d="M264 63a60 60 0 1 0 58 0v52l-29 17-29-17Z" fill="url(#tool)" stroke="#194a98" stroke-width="7" stroke-linejoin="round"/>
+ </g>
+ <g transform="rotate(26 426 202)">
+  <path d="M417 227V106l-5-17 6-37h17l6 37-6 17v121" fill="#effaff" stroke="#1b5194" stroke-width="6"/>
+  <rect x="397" y="167" width="58" height="138" rx="23" fill="url(#red)" stroke="#bd4523" stroke-width="6"/>
+  <path d="M416 187v65m19-65v65" stroke="#ffcd88" stroke-width="8" stroke-linecap="round"/>
+ </g>
+ <rect x="186" y="241" width="342" height="141" rx="20" fill="#143c97"/>
+ <rect x="186" y="241" width="303" height="141" rx="20" fill="#275bea"/>
+ <rect x="177" y="236" width="359" height="58" rx="14" fill="#184cbf"/>
+ <rect x="177" y="236" width="321" height="58" rx="14" fill="#457eff"/>
+ <path d="M196 247h281" stroke="#91beff" stroke-width="6" stroke-linecap="round"/>
+ <g fill="#ffb332" stroke="#173d8d" stroke-width="5"><rect x="219" y="274" width="36" height="52" rx="7"/><rect x="418" y="274" width="36" height="52" rx="7"/></g>
+ <path d="M307 326l20 19 41-46" stroke="white" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M539 195v31m-15-16h30M364 110v20m-10-10h20M87 214v22m-11-11h22" stroke="white" stroke-width="7" stroke-linecap="round"/>
+</svg>

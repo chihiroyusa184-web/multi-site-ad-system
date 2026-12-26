@@ -6,7 +6,9 @@ BASE = "81ded8c70a7a55bf7c8b23c8917615a997feedf3724fc1dab6627f3aef51b242"
 WAR = Path("/opt/roam-public/tomcat/webapps/ad-v1.war")
 SERVICE = "roam-public.service"
 ROOT = "http://127.0.0.1:18090/ad-v1/"
-FILES = ("partners.html", "app.js", "network.js", "network.css", "partner.html", "partner.js")
+FILES = ("partners.html", "app.js", "network.js", "network.css", "partner.html", "partner.js",
+         "index.html","site.html","ad.html","ads.html","console.html","saved.html","stats.html",
+         "style.css","assets/campus-care.svg","WEB-INF/classes/catalog.json")
 JAVA = ("controller/ApiServlet", "controller/PageMetadataFilter", "model/DemoWallet", "model/DemoWallet$Offer")
 
 def check(ok, message):
@@ -34,6 +36,8 @@ def ready():
                 with urllib.request.urlopen(ROOT+path, timeout=4) as r:
                     return r.read()
             if (b"network.css" in get("partners.html") and
+                json.loads(get("api/ads/ad-campus-care"))["landingUrl"] == "https://www.cqhisbigsb.cn/" and
+                b"campus-spot" in get("app.js") and b"<svg" in get("assets/campus-care.svg") and
                 b"SHANGHAI" in get("network.js") and
                 json.loads(get("api/demo-wallet"))["balance"] == 20 and
                 json.loads(get("api/console"))["demo"] is False and
@@ -56,7 +60,7 @@ def install():
     with zipfile.ZipFile(WAR) as w:
         if all(name in w.namelist() and w.read(name)==value for name,value in data.items()):
             check(ready(),"已安装，服务检查未通过")
-            print("已是 2.2，检查通过")
+            print("已是 2.3，检查通过")
             return
     check(shutil.disk_usage(WAR.parent).free > 130*1024*1024, "磁盘空间不足")
     with tempfile.TemporaryDirectory(dir=WAR.parent) as td:
@@ -77,18 +81,18 @@ def install():
             subprocess.run(["systemctl","restart",SERVICE],check=True,timeout=90)
             print("已还原 2.1")
             raise
-    print("ROAM 2.2 已更新，香港独立模式已就绪。")
+    print("ROAM 2.3 已更新，校园广告与香港独立模式已就绪。")
 
 def build():
     root=Path(__file__).resolve().parents[2]
-    work=root/"target/roam22"
-    source=root/"target/ad-v1.war"
-    data={name:(root/"src/main/webapp"/name).read_bytes() for name in FILES}
-    for n in JAVA:
-        name="school/ad/"+n+".class"
-        data["WEB-INF/classes/"+name]=(work/"classes"/name).read_bytes()
+    work=root/"target/roam23"
+    work.mkdir(parents=True,exist_ok=True)
+    source=Path(sys.argv[1])
+    with zipfile.ZipFile(root/"target/ad-v1.war") as compiled:
+        data={name:compiled.read(name) for name in [*FILES,*("WEB-INF/classes/school/ad/"+n+".class" for n in JAVA)]}
+    check(b"ad-campus-care" in data["WEB-INF/classes/catalog.json"], "请先构建 2.3 WAR")
     assemble(source,work/"ad-v1.war",data)
-    path=work/"roam22.pyz"
+    path=work/"roam23.pyz"
     with zipfile.ZipFile(path,"w",zipfile.ZIP_DEFLATED) as package:
         package.write(__file__,"__main__.py")
         for name,contents in data.items():
@@ -96,7 +100,7 @@ def build():
     print(path, path.stat().st_size, digest(path))
 
 if __name__=="__main__":
-    if __file__.endswith("update22.py"):
+    if __file__.endswith("update23.py"):
         build()
     else:
         install()

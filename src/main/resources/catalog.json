@@ -1424,6 +1424,16 @@
       "image": "repair.jpg"
     },
     {
+      "id": "ad-campus-care",
+      "title": "教室灯不亮，水龙头漏水，找谁修？",
+      "category": "水电维修",
+      "description": "在「修好」体验校园设施报修。从学生提交问题到后勤处理工单，看看一张报修单怎么流转。课程演示使用模拟数据，请勿填写真实个人信息。",
+      "productName": "修好 · 校园设施服务",
+      "image": "campus-care.svg",
+      "provider": "修好",
+      "landingUrl": "https://www.cqhisbigsb.cn/"
+    },
+    {
       "id": "ad-plumbing",
       "title": "龙头关紧了，水还在滴",
       "category": "水电维修",
